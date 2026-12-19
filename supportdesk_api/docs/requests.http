@@ -1,0 +1,54 @@
+# Run the server first. Use your own credentials.
+# The HTTP client must retain Set-Cookie values between requests.
+@base = http://127.0.0.1:8000/api
+@csrf = REPLACE_WITH_CSRF_TOKEN
+@ticket = 1
+
+### Liveness
+GET {{base}}/health/
+
+### Get CSRF token (retain the cookie)
+GET {{base}}/auth/csrf/
+
+### Sign in (replace the placeholders in your local copy)
+POST {{base}}/auth/login/
+Content-Type: application/json
+X-CSRFToken: {{csrf}}
+
+{
+  "username": "REPLACE_WITH_USERNAME",
+  "password": "REPLACE_WITH_PASSWORD"
+}
+
+### Current user
+GET {{base}}/auth/me/
+
+### Create ticket (use the new CSRF token after login)
+POST {{base}}/tickets/
+Content-Type: application/json
+X-CSRFToken: {{csrf}}
+
+{
+  "title": "Example: network connection",
+  "description": "Example request for learning",
+  "priority": "high"
+}
+
+### List open tickets
+GET {{base}}/tickets/?status=open&limit=20&offset=0
+
+### Ticket detail
+GET {{base}}/tickets/{{ticket}}/
+
+### Comment
+POST {{base}}/tickets/{{ticket}}/comments/
+Content-Type: application/json
+X-CSRFToken: {{csrf}}
+
+{"body":"Example comment"}
+
+### Audit
+GET {{base}}/tickets/{{ticket}}/audit/
+
+### Dashboard
+GET {{base}}/dashboard/
