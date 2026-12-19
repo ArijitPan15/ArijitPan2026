@@ -16,5 +16,6 @@ The regression suite creates a temporary database and isolated test accounts. It
 - Database constraints
 - Transaction rollback during audit write failures
 - Repeatable example fixture generation
+- Role-scoped metadata and active staff discovery
 
 For JavaScript/browser client work, add integration tests that exercise the deployed application's cookie policies and CSRF behavior. Passing local tests does not certify production security or performance.
