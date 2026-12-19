@@ -1,0 +1,58 @@
+# Engineering patterns lab
+
+AI-assisted, executable examples for backend development and interview preparation. Topics include architecture, configuration, concurrency, HTTP data handling, and ML/data utilities. Each file is a standalone educational demonstration with a `test()` function.
+
+Run one example using Python 3.12, for example `python engineering_lab/circuit_breaker.py`. The asynchronous task-group example requires Python 3.11 or newer. The examples were tested locally with Python 3.12 and do not require additional packages.
+
+## Examples
+
+- [typed configuration](typed_configuration.py)
+- [dependency injection](dependency_injection.py)
+- [memory repository](memory_repository.py)
+- [state machine](state_machine.py)
+- [event dispatch](event_dispatch.py)
+- [strategy pattern](strategy_pattern.py)
+- [adapter pattern](adapter_pattern.py)
+- [undo command](undo_command.py)
+- [context timer](context_timer.py)
+- [request context](request_context.py)
+- [structured log event](structured_log_event.py)
+- [error response](error_response.py)
+- [token bucket](token_bucket.py)
+- [circuit breaker](circuit_breaker.py)
+- [threaded map](threaded_map.py)
+- [threadsafe counter](threadsafe_counter.py)
+- [async queue](async_queue.py)
+- [async task group](async_task_group.py)
+- [async cancellation](async_cancellation.py)
+- [bounded read](bounded_read.py)
+- [csv export](csv_export.py)
+- [content type](content_type.py)
+- [query encoding](query_encoding.py)
+- [path segment encoding](path_segment_encoding.py)
+- [http dates](http_dates.py)
+- [range header](range_header.py)
+- [correlation id](correlation_id.py)
+- [canonical json](canonical_json.py)
+- [deep config merge](deep_config_merge.py)
+- [flatten mapping](flatten_mapping.py)
+- [nested lookup](nested_lookup.py)
+- [batch validation](batch_validation.py)
+- [typed dto](typed_dto.py)
+- [enum validation](enum_validation.py)
+- [joining records](joining_records.py)
+- [safe transpose](safe_transpose.py)
+- [strict zip mapping](strict_zip_mapping.py)
+- [reservoir sampling](reservoir_sampling.py)
+- [online mean](online_mean.py)
+- [online variance](online_variance.py)
+- [percentile](percentile.py)
+- [zscore scaler](zscore_scaler.py)
+- [train test split](train_test_split.py)
+- [multiclass confusion](multiclass_confusion.py)
+- [f1 score](f1_score.py)
+- [one hot encoder](one_hot_encoder.py)
+- [word ngrams](word_ngrams.py)
+- [bag of words](bag_of_words.py)
+
+In-memory demonstrations are not production-ready distributed components. Review assumptions, concurrency, validation and error handling before adapting any example.
