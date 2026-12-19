@@ -33,3 +33,8 @@ Run every lab from the repository root with `python check_labs.py` (Python 3.11+
 [![](https://komarev.com/ghpvc/?username=ArijitPan15&icon=0&color=0)](https://visitcount.itsvg.in)
 
 <!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+
+
+## SupportDesk API
+
+[SupportDesk API](supportdesk_api/README.md) is an AI-assisted Django backend project demonstrating ticket CRUD, staff and reporter authorization, session authentication, comments, workflow transitions, audit events, filtered APIs, and 78 locally passing regression tests. It uses SQLite for development and includes an independent GitHub Actions check.
