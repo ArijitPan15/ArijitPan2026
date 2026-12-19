@@ -1,0 +1,15 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT);
+INSERT INTO customers VALUES (1,'Ada','Kolkata'),(2,'Ben','Pune'),(3,'Chitra','Kolkata'),(4,'Dev',NULL),(5,'Esha','Delhi');
+CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customers(id), amount INTEGER NOT NULL CHECK(amount >= 0), status TEXT NOT NULL, placed TEXT NOT NULL);
+INSERT INTO orders VALUES (1,1,100,'paid','2026-01-01'),(2,1,60,'paid','2026-01-03'),(3,2,120,'pending','2026-01-02'),(4,2,80,'paid','2026-02-01'),(5,3,40,'refunded','2026-02-02'),(6,3,200,'paid','2026-02-03'),(7,1,100,'paid','2026-02-03');
+CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL CHECK(price >= 0));
+INSERT INTO products VALUES (1,'Pen',10),(2,'Book',25),(3,'Bag',100),(4,'Eraser',5);
+CREATE TABLE items (order_id INTEGER NOT NULL REFERENCES orders(id), product_id INTEGER NOT NULL REFERENCES products(id), quantity INTEGER NOT NULL CHECK(quantity > 0), PRIMARY KEY(order_id,product_id));
+INSERT INTO items VALUES (1,1,2),(1,2,1),(2,2,2),(4,3,1),(6,1,3),(7,3,2);
+CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, manager_id INTEGER REFERENCES employees(id), salary INTEGER);
+INSERT INTO employees VALUES (1,'Lead',NULL,100),(2,'Developer',1,70),(3,'Tester',1,60),(4,'Intern',2,30);
+CREATE TABLE categories (id INTEGER PRIMARY KEY, name TEXT, parent_id INTEGER REFERENCES categories(id));
+INSERT INTO categories VALUES (1,'Tech',NULL),(2,'Books',NULL),(3,'Python',2),(4,'Django',3),(5,'Hardware',1);
+CREATE TABLE events (id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), action TEXT, occurred TEXT);
+INSERT INTO events VALUES (1,1,'login','2026-01-01'),(2,1,'logout','2026-01-01'),(3,2,'login','2026-01-02'),(4,1,'login','2026-01-03'),(5,3,'purchase','2026-01-03');
