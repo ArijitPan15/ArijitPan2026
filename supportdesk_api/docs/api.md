@@ -37,6 +37,10 @@ POST to `/tickets/{id}/transition/` with `{"status":"in_progress"}`. See [workfl
 
 POST `/tickets/{id}/comments/` with `{"body":"Additional details"}` to add a comment. GET the same route to list them. GET `/tickets/{id}/audit/` for ticket history. Audit events cannot be created or edited via the API.
 
+## Discovery and staff directory
+
+GET `/metadata/` returns the supported priority and status labels. GET `/tickets/{id}/actions/` returns action availability and the possible next statuses for the current account, without granting authority to perform those actions. Staff can search eligible assignees with GET `/staff/?search=agent&limit=20`.
+
 ## Status codes
 
 | Code | Meaning |
