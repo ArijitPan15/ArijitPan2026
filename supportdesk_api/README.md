@@ -45,6 +45,9 @@ The admin console is available at http://127.0.0.1:8000/admin/. Sign in as the s
 | GET / POST | /api/tickets/{id}/comments/ | List / create comments |
 | GET | /api/tickets/{id}/audit/ | Read audit history |
 | GET | /api/dashboard/ | Role-scoped counts |
+| GET | /api/metadata/ | Allowed status and priority values |
+| GET | /api/tickets/{id}/actions/ | Permitted actions for this ticket |
+| GET | /api/staff/ | Staff-only assignee directory |
 
 See [API details](docs/api.md), [architecture](docs/architecture.md), and [testing](docs/testing.md).
 
