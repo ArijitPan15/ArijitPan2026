@@ -62,3 +62,15 @@ Replace `<id>` with the returned integer. Stages are `saved`, `applied`, `interv
 ## Boundaries
 
 Run on localhost with fictional data. Each account has its own records, except for shared room availability. Anyone with filesystem access to the local database can inspect it. Debug mode and the generated local key are for development. Keep the SQLite database, key and virtual environment out of Git. The project uses Indian Standard Time.
+
+## Optional browser checks
+
+With the virtual environment active, run the following from `mini_projects`.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python manage.py test browser_checks
+```
+
+You can set `CHROMIUM_BIN` to the path of an existing Chromium executable. These tests run a temporary local server, use a separate test database and exercise the student workflow and mobile layout.
