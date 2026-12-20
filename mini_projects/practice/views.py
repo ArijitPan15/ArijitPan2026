@@ -1,8 +1,11 @@
+import csv
+from datetime import UTC
+
 from django import forms
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.http import Http404, HttpResponseBadRequest
+from django.http import Http404, HttpResponse, HttpResponseBadRequest
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.http import (
@@ -171,3 +174,48 @@ def bookmark(request, key):
         messages.success(request, "Removed from your saved questions.")
     suffix = "?result=1" if request.POST.get("result") == "1" else ""
     return redirect(reverse("practice:solve", args=[key]) + suffix)
+
+
+@login_required
+@require_safe
+def export_progress(request):
+    book = Workbook(request.user)
+    response = HttpResponse(
+        content_type="text/csv; charset=utf-8",
+        headers={
+            "Content-Disposition": 'attachment; filename="practice-progress.csv"',
+            "Cache-Control": "private, no-store",
+        },
+    )
+    writer = csv.writer(response)
+    writer.writerow(
+        [
+            "Question",
+            "Subject",
+            "Concept",
+            "State",
+            "Saved",
+            "Attempts",
+            "Correct",
+            "Last answer (UTC)",
+        ]
+    )
+    for item in book.pool:
+        row = book.rows.get(item.key)
+        if not row or not (row.attempts or row.saved):
+            continue
+        writer.writerow(
+            [
+                item.key,
+                item.track.title,
+                item.skill.name,
+                row.status,
+                "yes" if row.saved else "no",
+                row.attempts,
+                row.correct,
+                row.answered_at.astimezone(UTC).isoformat(timespec="seconds")
+                if row.answered_at
+                else "",
+            ]
+        )
+    return response
