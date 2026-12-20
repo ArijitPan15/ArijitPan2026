@@ -42,3 +42,54 @@ class AccountTests(TestCase):
             },
         )
         self.assertRedirects(response, "/")
+
+    def test_custom_simulator_survives_login_and_registration(self):
+        path = "/lab/edits/?source=bag&target=bug"
+        self.assertContains(
+            self.client.get(path),
+            "next=%2Flab%2Fedits%2F%3Fsource%3Dbag%26target%3Dbug",
+        )
+        login_page = self.client.get("/login/", {"next": path})
+        self.assertContains(
+            login_page, "/join/?next=%2Flab%2Fedits%2F%3Fsource%3Dbag%26target%3Dbug"
+        )
+        self.assertEqual(
+            self.client.get("/join/", {"next": path}).context["next"], path
+        )
+        password = "season-library-357"
+        response = self.client.post(
+            "/join/",
+            {
+                "username": "lee",
+                "password1": password,
+                "password2": password,
+                "next": path,
+            },
+            follow=True,
+        )
+        self.assertRedirects(response, path)
+        self.assertContains(response, "Minimum edits · 1")
+        self.assertContains(response, "Save this result")
+        self.client.post("/logout/")
+        response = self.client.post(
+            "/login/", {"username": "lee", "password": password, "next": path}
+        )
+        self.assertRedirects(response, path)
+
+    def test_signup_rejects_external_targets(self):
+        for next_page in (
+            "https://example.org/",
+            "//example.org/",
+            "/\\example.org/",
+            "javascript:void(0)",
+        ):
+            self.assertEqual(
+                self.client.get("/join/", {"next": next_page}).context["next"], ""
+            )
+        payload = {
+            "username": "sara",
+            "password1": "desk-blue-846",
+            "password2": "desk-blue-846",
+            "next": "//example.org/",
+        }
+        self.assertRedirects(self.client.post("/join/", payload), "/")
