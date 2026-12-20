@@ -3,7 +3,7 @@
 {% block content %}
 <p class="eyebrow">01 &nbsp;/&nbsp; Jobs</p>
 <h1>Application tracker</h1>
-<p>Follow-ups appear first. Keep your next step in the notes.</p>
+<p>Follow-ups appear first. Keep your next step in the notes. <a href="{% url 'api:job-list' %}">Browse the API</a></p>
 <div class="split">
   <section class="panel" id="editor">
     <h2>{% if editing %}Edit application{% else %}New application{% endif %}</h2>
