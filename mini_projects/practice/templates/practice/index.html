@@ -6,6 +6,7 @@
   <p>Work through short examples, check your reasoning and revisit mistakes. Each question has a hint and a worked solution.</p>
   <div class="actions">
     <a href="{% url 'practice:browse' %}">Browse all questions</a>
+    <a href="{% url 'practice:browse' %}?mode=saved">Saved ({{ stats.saved }})</a>
     {% if suggestion %}<a class="btn" href="{% url 'practice:solve' suggestion.key %}">{% if stats.retry %}Review a mistake{% elif stats.attempts %}Continue practice{% else %}Try the first question{% endif %} →</a>
     {% else %}<strong>All questions solved</strong>{% endif %}
   </div>

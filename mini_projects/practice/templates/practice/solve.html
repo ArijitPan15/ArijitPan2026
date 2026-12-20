@@ -9,6 +9,12 @@
     <h2>{{ question.prompt }}</h2>
     <pre class="snippet" tabindex="0"><code>{{ question.example }}</code></pre>
     <details><summary>Show hint</summary><p>{{ item.skill.hint }}</p></details>
+    <form method="post" action="{% url 'practice:bookmark' item.key %}">
+      {% csrf_token %}
+      {% if feedback %}<input type="hidden" name="result" value="1">{% endif %}
+      {% if progress.saved %}<button class="link" name="saved" value="0">Remove bookmark</button>
+      {% else %}<button class="link" name="saved" value="1">Save for later</button>{% endif %}
+    </form>
   </article>
   <aside class="stack">
     <section class="panel">

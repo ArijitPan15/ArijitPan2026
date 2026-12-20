@@ -2,13 +2,17 @@ from django import forms
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.http import Http404
+from django.http import Http404, HttpResponseBadRequest
 from django.shortcuts import redirect, render
 from django.urls import reverse
-from django.views.decorators.http import require_http_methods, require_safe
+from django.views.decorators.http import (
+    require_http_methods,
+    require_POST,
+    require_safe,
+)
 
 from .catalog import TRACKS, resolve
-from .models import grade
+from .models import Progress, grade
 from .study import Workbook
 
 
@@ -148,3 +152,22 @@ def browse(request):
             items.append((item, book.status(item)))
     page = Paginator(items, 15).get_page(request.GET.get("page"))
     return render(request, "practice/browse.html", {"form": form, "page": page})
+
+
+@login_required
+@require_POST
+def bookmark(request, key):
+    exercise_or_404(key)
+    value = request.POST.get("saved")
+    if value not in ("0", "1"):
+        return HttpResponseBadRequest("Use 0 or 1 for saved.")
+    if value == "1":
+        Progress.objects.update_or_create(
+            owner=request.user, key=key, defaults={"saved": True}
+        )
+        messages.success(request, "Added to your saved questions.")
+    else:
+        Progress.objects.filter(owner=request.user, key=key).update(saved=False)
+        messages.success(request, "Removed from your saved questions.")
+    suffix = "?result=1" if request.POST.get("result") == "1" else ""
+    return redirect(reverse("practice:solve", args=[key]) + suffix)
