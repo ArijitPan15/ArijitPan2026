@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Revision cards{% endblock %}
+{% block content %}
+<p class="eyebrow">03 &nbsp;/&nbsp; Cards</p>
+<h1>Revision cards</h1>
+<p>Try to answer from memory. Review missed cards tomorrow. Correct answers return in 3, 7, 14, 30 or 60 days.</p>
+<div class="split">
+  <section class="panel">
+    <h2>New card</h2>
+    <form method="post">{% csrf_token %}{{ form.as_div }}<button>Save card</button></form>
+  </section>
+  <div class="stack">
+    <article class="panel">
+      <div class="row"><h2>Review queue</h2><span class="chip">{{ due_count }} due</span></div>
+      {% if card %}
+        <p class="eyebrow">{{ card.topic }}</p><h2>{{ card.question }}</h2>
+        <details><summary>Reveal answer</summary>
+          <p>{{ card.answer|linebreaksbr }}</p>
+          <form class="actions" action="{% url 'recall:review' card.pk %}" method="post">
+            {% csrf_token %}<button name="grade" value="again">Try tomorrow</button><button name="grade" value="known">I knew it</button>
+          </form>
+        </details>
+      {% else %}<p>No cards due. Add a new question or check your next review below.</p>{% endif %}
+    </article>
+    <section class="panel">
+      <h2>Your deck</h2>
+      {% for entry in cards %}
+        <div class="row">
+          <div><strong>{{ entry.question }}</strong><br><small>{{ entry.topic }} · {{ entry.due|date:"j M Y" }} · {{ entry.reviews }} review{{ entry.reviews|pluralize }}</small></div>
+          <details><summary class="danger">Remove</summary><form method="post" action="{% url 'recall:remove' entry.pk %}">{% csrf_token %}<button>Confirm removal</button></form></details>
+        </div>
+      {% empty %}<p>Your saved cards will appear here.</p>{% endfor %}
+    </section>
+  </div>
+</div>
+{% endblock %}
