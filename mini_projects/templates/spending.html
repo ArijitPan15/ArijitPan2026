@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Monthly expenses{% endblock %}
+{% block content %}
+<p class="eyebrow">02 &nbsp;/&nbsp; Expenses</p>
+<h1>Monthly expenses</h1>
+<p>Use the purchase date to add a past expense. All amounts are in Indian rupees.</p>
+<div class="split">
+  <section class="panel">
+    <h2>Log a purchase</h2>
+    <form method="post">{% csrf_token %}{{ form.as_div }}<button>Add expense</button></form>
+  </section>
+  <div class="stack">
+    <section class="panel">
+      <form class="actions" method="get">
+        <div><label for="month">Statement month</label><input type="month" id="month" name="month" value="{{ month }}"></div>
+        <button>Show</button><a href="{% url 'spending:statement' %}?month={{ month }}">Download CSV</a>
+      </form>
+      <div class="row"><h2>₹{{ total|floatformat:2 }} spent</h2><span>{{ expenses|length }} item{{ expenses|length|pluralize }}</span></div>
+      <div class="actions">{% for name,amount in categories %}<span class="chip">{{ name }} · ₹{{ amount|floatformat:2 }}</span>{% endfor %}</div>
+    </section>
+    <section class="panel">
+      <h2>Purchases</h2>
+      {% for item in expenses %}
+        <div class="row">
+          <div><strong>{{ item.item }}</strong><br><small>{{ item.day|date:"d M" }} · {{ item.get_category_display }}</small></div>
+          <div>₹{{ item.amount|floatformat:2 }}
+            <details><summary class="danger">Remove</summary>
+              <form method="post" action="{% url 'spending:remove' item.pk %}">{% csrf_token %}<button>Confirm removal</button></form>
+            </details>
+          </div>
+        </div>
+      {% empty %}<p>No expenses recorded for this month.</p>{% endfor %}
+    </section>
+  </div>
+</div>
+{% endblock %}
