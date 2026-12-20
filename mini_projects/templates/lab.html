@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ form.name }}{% endblock %}
+{% block content %}
+<p class="eyebrow">Interactive lab &nbsp;/&nbsp; Offline simulations</p>
+<h1>{{ form.name }}</h1>
+<nav aria-label="Simulators">
+  {% for key,name in tools %}
+    <a href="{% url 'lab:run' key %}" {% if key == slug %}class="chip" aria-current="page"{% endif %}>{{ name }}</a>
+  {% endfor %}
+</nav>
+<div class="split">
+  <section class="panel">
+    <h2>Inputs</h2>
+    <p>{{ form.hint }}</p>
+    <form method="get">{{ form.as_div }}<button>Calculate</button></form>
+    <a href="{% url 'lab:run' slug %}">Reset example</a>
+  </section>
+  <div class="stack">
+    {% if summary %}<div class="notice" role="status"><strong>{{ summary }}</strong></div>{% endif %}
+    {% for table in tables %}
+      <section class="panel">
+        <h2>{{ table.title }}</h2>
+        {% if table.rows|length > 200 %}<p>Showing the first 200 of {{ table.rows|length }} steps. Run the command-line version for the full trace.</p>{% endif %}
+        <div class="scroll" tabindex="0" role="region" aria-label="{{ table.title }}">
+          <table>
+            <thead><tr>{% for label in table.columns %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+            <tbody>{% for row in table.rows|slice:":200" %}
+              <tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>
+            {% empty %}<tr><td colspan="{{ table.columns|length }}">No matches</td></tr>{% endfor %}</tbody>
+          </table>
+        </div>
+      </section>
+    {% empty %}<p class="panel">Correct the highlighted inputs to see your result.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

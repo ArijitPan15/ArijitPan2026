@@ -4,6 +4,7 @@ from django.urls import include, path
 from . import views
 
 urlpatterns = [
+    path("lab/", include("lab.urls")),
     path("api/", include("applications.api")),
     path("rooms/", include("rooms.urls")),
     path("recall/", include("recall.urls")),
