@@ -178,3 +178,43 @@ class CampusBrowser(StaticLiveServerTestCase):
         expect(
             page.get_by_role("img", name="Histogram with maximum area 10")
         ).to_be_visible()
+
+    def test_lab_notebook_end_to_end(self):
+        page = self.page
+        page.get_by_role("link", name="Create an account").click()
+        page.locator("#id_username").fill("experimenter")
+        for n in (1, 2):
+            page.locator(f"#id_password{n}").fill("Local-study-session-7912")
+        page.get_by_role("button", name="Create account").click()
+        page.get_by_role("link", name="Lab", exact=True).click()
+        page.get_by_role("link", name="Page replacement").click()
+        for capacity, title in (("3", "Smaller cache"), ("4", "Larger cache")):
+            page.get_by_label("Frames", exact=False).fill(capacity)
+            page.get_by_role("button", name="Calculate").click()
+            page.get_by_text("Save this result", exact=True).click()
+            page.get_by_label("Run title").fill(title)
+            page.get_by_role("button", name="Save to notebook").click()
+            expect(page.get_by_role("article")).to_contain_text(title)
+            expect(page.get_by_label("Frames", exact=False)).to_have_value(capacity)
+        page.get_by_role("link", name="Notebook", exact=True).click()
+        page.get_by_role("article").filter(has_text="Smaller cache").get_by_text(
+            "Compare"
+        ).click()
+        page.get_by_role("button", name="Compare results").click()
+        expect(page.get_by_role("row").filter(has_text="Page faults")).to_contain_text(
+            "+1"
+        )
+        page.set_viewport_size({"width": 360, "height": 800})
+        self.assertTrue(
+            page.evaluate("document.documentElement.scrollWidth === window.innerWidth")
+        )
+        page.get_by_text("Swap order").click()
+        expect(page.get_by_role("row").filter(has_text="Page faults")).to_contain_text(
+            "-1"
+        )
+        page.get_by_role("link", name="Notebook", exact=True).click()
+        page.get_by_role("article").first.get_by_text("Remove").click()
+        page.get_by_role("button", name="Confirm removal").click()
+        expect(page.get_by_role("article")).to_have_count(1)
+        page.get_by_text("Browse the notebook API").click()
+        expect(page.locator("body")).to_contain_text("Smaller cache")
