@@ -1,0 +1,22 @@
+{% load static %}
+<section class="panel" id="edit-walk">
+  <h2>Follow the shortest edit path</h2>
+  <p>Each cell shows the minimum edits between a source prefix down the left and a target prefix across the top. ∅ means empty and ␣ means space.</p>
+  <div class="scroll" role="region" aria-label="Edit distance matrix" tabindex="0">
+    <table class="matrix">
+      <thead><tr><th scope="col">↓ →</th>{% for c in matrix.columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for label,row in matrix.rows %}
+          <tr><th scope="row">{{ label }}</th>
+          {% for value, step in row %}<td {% if step != None %}data-step="{{ step }}" class="walked"{% endif %}>{{ value }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="walk-control" hidden>
+    <label for="edit-step">Trace the path</label>
+    <input id="edit-step" type="range" min="0" max="{{ matrix.end }}" value="{{ matrix.end }}">
+  </div>
+  <ol class="edit-moves" start="0" aria-live="polite">{% for move in matrix.moves %}<li>{{ move }}</li>{% endfor %}</ol>
+</section>
+<script src="{% static 'edit-path.js' %}" defer></script>

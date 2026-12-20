@@ -24,6 +24,8 @@
   </section>
   <div class="stack">
     {% if summary %}<div class="notice" role="status"><strong>{{ summary }}</strong></div>{% endif %}
+    {% if matrix %}{% include "lab/matrix.html" %}{% endif %}
+    {% if skyline %}{% include "lab/skyline.html" %}{% endif %}
     {% for table in tables %}
       <section class="panel">
         <h2>{{ table.title }}</h2>

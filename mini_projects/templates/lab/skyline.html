@@ -1,0 +1,18 @@
+{% load l10n %}
+<section class="panel">
+  <h2>Winning span</h2>
+  <p>Width {{ skyline.count }} × height {{ skyline.level }} gives an area of {{ skyline.area }}. The outline marks the maximum rectangle. Bar numbers start at zero.</p>
+  <div tabindex="0" class="scroll" role="region" aria-label="Histogram">
+    {% localize off %}
+    <svg class="skyline" width="{{ skyline.width }}" height="222" viewBox="0 0 {{ skyline.width }} 222" role="img" aria-label="Histogram with maximum area {{ skyline.area }}">
+      {% for index,value,x,y,size in skyline.bars %}
+        <g transform="translate({{ x }} 0)">
+          <rect x="2" y="{{ y }}" width="46" height="{{ size }}" rx="3" fill="#abdbca"><title>Bar {{ index }} has height {{ value }}</title></rect>
+          <text x="25" y="211" text-anchor="middle">{{ index }}</text>
+        </g>
+      {% endfor %}
+      {% if skyline.area %}<rect x="{{ skyline.left }}" y="{{ skyline.top }}" width="{{ skyline.span }}" height="{{ skyline.height }}" fill="#12704c" fill-opacity=".2" stroke="#09563e" stroke-width="3"/>{% endif %}
+    </svg>
+    {% endlocalize %}
+  </div>
+</section>

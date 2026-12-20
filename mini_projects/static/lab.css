@@ -10,3 +10,11 @@
   .lab-menu > div {gap:.1rem .2rem}
   .lab-menu a {padding:.4rem .5rem}
 }
+.matrix {border-collapse:separate; border-spacing:3px; width:auto; font-variant-numeric:tabular-nums}
+.matrix td,.matrix th {text-align:center; min-width:2.3rem; padding:.45rem; border:0; border-radius:6px; background:#f5f7f6}
+.matrix th {color:var(--ink); background:white; position:sticky; left:0}
+.matrix .walked {background:#c8ecb0; color:#10392c; font-weight:bold}
+.matrix .current {background:var(--teal); color:white}
+.walk-control input {accent-color:var(--teal); padding:.4rem 0}
+.edit-moves {color:var(--teal); margin:.4rem 0; padding-left:2rem; font-weight:650}
+.skyline {display:block; margin:auto; font:14px system-ui,sans-serif; fill:var(--sub)}

@@ -4,10 +4,15 @@ from django.http import Http404
 from django.shortcuts import render
 from django.views.decorators.http import require_safe
 
+from . import diagrams
 from .catalog import GROUPS, TOOLS, evaluate
 
 
 def render_run(request, run, **extra):
+    if run.summary and run.slug == "edits":
+        extra["matrix"] = diagrams.matrix(run.form)
+    if run.summary and run.slug == "skyline":
+        extra["skyline"] = diagrams.skyline(run.form)
     return render(
         request,
         "lab.html",
