@@ -21,6 +21,8 @@ def main():
     for script in scripts:
         run(script)
     run(ROOT / "sql_lab" / "check_queries.py")
+    run(ROOT / "casebook" / "lab.py", "check")
+    run("-B", "-m", "unittest", "casebook.test_lab", "casebook.test_examples")
     print(f"{len(backend)} backend modules and {len(scripts)} independent Python scripts passed.")
 
 
