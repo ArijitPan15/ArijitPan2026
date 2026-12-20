@@ -1,0 +1,60 @@
+# CampusKit
+
+A collection of small projects for students learning backend development. The Django apps share one login, one SQLite database and one local development server. All examples are AI-assisted learning projects.
+
+## Start on Windows
+
+From the repository root in **Command Prompt** with Python 3.11–3.13 installed, run the following commands.
+
+```bat
+cd mini_projects
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python manage.py migrate
+.venv\Scripts\python manage.py runserver
+```
+
+## Start on Linux or macOS
+
+```sh
+cd mini_projects
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+Open [CampusKit](http://127.0.0.1:8000/) and choose **Create an account**. There are no shared credentials. Run `python manage.py test` in an activated environment or `.venv\Scripts\python manage.py test` on Windows. The tests use a separate database.
+
+## Projects
+
+| App | Try this | Code |
+| --- | --- | --- |
+| [Applications](http://127.0.0.1:8000/applications/) | Save a Python internship, change the stage and filter by company. | [Views](applications/views.py) |
+| [Expenses](http://127.0.0.1:8000/spending/) | Add ₹25.25 and ₹0.10. Check that the monthly total is ₹25.35, then export a CSV. | [Monthly statements](spending/views.py) |
+| [Revision cards](http://127.0.0.1:8000/recall/) | Write a question, reveal the answer and see how its next due date changes. | [Scheduling rule](recall/models.py) |
+| [Rooms](http://127.0.0.1:8000/rooms/) | Reserve tomorrow at 13:00. A second account can see the slot is taken without seeing your name. | [Database constraints](rooms/models.py) |
+
+## Try the REST API
+
+Sign in through the web interface, then open the [browsable jobs API](http://127.0.0.1:8000/api/jobs/). The [viewset](applications/api.py) and HTML tracker use the same table. Use the HTML form inside the browsable API to create a job, or submit this JSON in the raw data tab.
+
+```json
+{"company":"Example Labs","role":"Python intern","stage":"applied","notes":"Prepare a Django demo"}
+```
+
+| Method | URL | Expected response |
+| --- | --- | --- |
+| POST | `/api/jobs/` | 201 with generated ID |
+| GET | `/api/jobs/?stage=applied&search=python` | 200 with count, next, previous and up to 20 results |
+| GET | `/api/jobs/<id>/` | 200 with the job |
+| PUT | `/api/jobs/<id>/` | 200 after replacing fields including company and role |
+| PATCH | `/api/jobs/<id>/` | 200 after updating selected fields, e.g. `{"stage":"offer"}` |
+| DELETE | `/api/jobs/<id>/` | 204 with no body |
+
+Replace `<id>` with the returned integer. Stages are `saved`, `applied`, `interview`, `offer` and `closed`. Invalid data returns 400. A missing session or a missing CSRF token on a write returns 403. Another user's job returns 404. With a separate HTTP client, send the signed-in session and CSRF cookies plus the matching `X-CSRFToken` header on writes. See the [executable request examples](applications/test_api.py).
+
+## Boundaries
+
+Run on localhost with fictional data. Each account has its own records, except for shared room availability. Anyone with filesystem access to the local database can inspect it. Debug mode and the generated local key are for development. Keep the SQLite database, key and virtual environment out of Git. The project uses Indian Standard Time.
