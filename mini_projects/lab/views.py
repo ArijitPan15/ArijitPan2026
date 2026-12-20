@@ -6,6 +6,7 @@ from django.views.decorators.http import require_safe
 
 from . import diagrams
 from .catalog import GROUPS, TOOLS, evaluate
+from .forms import SaveForm
 
 
 def render_run(request, run, **extra):
@@ -20,6 +21,8 @@ def render_run(request, run, **extra):
             "slug": run.slug,
             "form": run.form,
             "summary": run.summary,
+            "inputs": run.inputs if run.summary else {},
+            "save_form": SaveForm(),
             "tables": run.tables,
             "groups": [
                 (group, [(key, f.name) for key, f in tools.items()])

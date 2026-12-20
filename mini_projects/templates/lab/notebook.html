@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Lab notebook{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'lab.css' %}">{% endblock %}
+{% block content %}
+<p class="eyebrow">Simulation history &nbsp;/&nbsp; {{ user.username }}</p>
+<div class="row lab-title"><h1>Lab notebook</h1><a class="btn" href="{% url 'lab:index' %}">New experiment →</a></div>
+<div class="stack">
+{% for item in page %}
+  <article class="panel">
+    <p class="eyebrow">{{ item.tool_label }} &nbsp;·&nbsp; {{ item.created|date:"j M Y, H:i" }}</p>
+    <h2><a href="{% url 'lab:replay' item.pk %}">{{ item.title }}</a></h2>
+    <p><strong>{{ item.summary }}</strong></p>
+    {% if item.notes %}<p>{{ item.notes|linebreaksbr }}</p>{% endif %}
+    <div class="actions">
+      <a href="{% url 'lab:replay' item.pk %}">Replay</a>
+      <details>
+        <summary class="danger">Remove</summary>
+        <form method="post" action="{% url 'lab:delete' item.pk %}">{% csrf_token %}
+          <p>Delete “{{ item.title }}” and its note permanently?</p><button>Confirm removal</button>
+        </form>
+      </details>
+    </div>
+  </article>
+{% empty %}
+  <section class="panel"><h2>Record your first experiment</h2>
+    <p>Open a simulator, calculate a result, then choose Save this result.</p>
+    <a href="{% url 'lab:run' 'pages' %}">Try page replacement →</a>
+  </section>
+{% endfor %}
+</div>
+{% if page.paginator.num_pages > 1 %}
+<nav class="row" aria-label="Notebook pages">
+  {% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">← Previous</a>{% endif %}
+  <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">Next →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}
