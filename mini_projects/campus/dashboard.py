@@ -6,6 +6,7 @@ from django.db.models import Q
 from django.utils import timezone
 
 from applications.models import Application
+from practice.study import Workbook
 from recall.models import Card
 from rooms.models import Reservation
 from spending.models import Expense
@@ -26,7 +27,10 @@ def snapshot(user, now=None):
     upcoming = Reservation.objects.filter(owner=user).filter(
         Q(day__gt=day) | Q(day=day, hour__gt=local.hour)
     )
+    practice = Workbook(user)
     return {
+        "practice": practice.summary(),
+        "next_exercise": practice.recommend(),
         "day": day,
         "follow_ups": jobs.count(),
         "spending": sum(

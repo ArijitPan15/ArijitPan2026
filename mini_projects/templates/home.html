@@ -5,10 +5,16 @@
   {% if user.is_authenticated %}
     <h1>Hi, {{ user.username }}.</h1>
     <p>{{ summary.day|date:"l, j F" }} &nbsp;·&nbsp; Your study dashboard</p>
+    <div class="actions">
+      {% if summary.next_exercise %}
+        <a class="btn" href="{% url 'practice:solve' summary.next_exercise.key %}">{% if summary.practice.retry %}Retry{% else %}Practice{% endif %} {{ summary.next_exercise.skill.name }} →</a>
+      {% endif %}
+      <a href="{% url 'practice:index' %}">{{ summary.practice.solved }} of {{ summary.practice.total }} solved · {{ summary.practice.retry }} to retry</a>
+    </div>
   {% else %}
     <h1>Make time for what’s next.</h1>
     <p>Open a personal workspace on this computer. Your records stay in a local SQLite database.</p>
-    <div class="actions"><a class="btn" href="{% url 'join' %}">Create an account</a><a href="{% url 'login' %}">Sign in</a></div>
+    <div class="actions"><a class="btn" href="{% url 'join' %}">Create an account</a><a href="{% url 'login' %}">Sign in</a><a href="{% url 'practice:index' %}">Interview practice →</a></div>
   {% endif %}
 </section>
 <section class="cards" aria-label="Projects">

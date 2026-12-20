@@ -6,6 +6,7 @@ from django.contrib.auth.models import AnonymousUser
 from django.test import TestCase
 
 from applications.models import Application
+from practice.models import grade
 from recall.models import Card
 from rooms.models import Reservation
 from spending.models import Expense
@@ -56,8 +57,8 @@ class DashboardTests(TestCase):
         Reservation.objects.create(owner=cls.other, day=cls.day, hour=10, room="north")
         Reservation.objects.create(owner=cls.user, day=cls.day, hour=13, room="lab")
 
-    def test_four_queries_for_private_totals(self):
-        with self.assertNumQueries(4):
+    def test_five_queries_for_private_totals(self):
+        with self.assertNumQueries(5):
             summary = snapshot(self.user, self.now)
         self.assertEqual(summary["day"], self.day)
         self.assertEqual(summary["cards"], 1)
@@ -79,9 +80,22 @@ class DashboardTests(TestCase):
         self.client.force_login(get_user_model().objects.create_user("fresh"))
         res = self.client.get("/")
         for expected in [
+            "0 of 1000 solved · 0 to retry",
             "0 follow-ups due",
             "0 cards due",
             "₹0.00 this month",
             "No upcoming bookings",
         ]:
             self.assertContains(res, expected)
+
+    def test_resume_oldest_mistake_for_this_student_only(self):
+        grade(self.other, "slicing-02", "-1", 0)
+        grade(self.user, "slicing-01", "12", 0)
+        grade(self.user, "slicing-03", "-1", 0)
+        self.client.force_login(self.user)
+        response = self.client.get("/")
+        self.assertContains(response, "1 of 1000 solved · 1 to retry")
+        self.assertContains(response, 'href="/practice/solve/slicing-03/"')
+        self.assertNotContains(response, "slicing-02")
+        self.client.logout()
+        self.assertNotContains(self.client.get("/"), "slicing-03")
