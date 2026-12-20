@@ -1,15 +1,28 @@
 # CampusKit
 
-A collection of 23 small projects for students learning backend development and computer science. The Django apps share one login, one SQLite database and one local development server. All examples are AI-assisted learning projects.
+A collection of 30 small projects for students learning backend development and computer science. The Django apps share one login, one SQLite database and one local development server. All examples are AI-assisted learning projects.
 
 | Collection | Projects | Start here |
 | --- | --- | --- |
-| Django and REST Framework | 5 student apps with a shared login and two REST APIs | [Set up the web apps](#start-on-windows) · [Build a Django feature](BUILD.md) |
-| Python | 3 networking and 3 operating systems simulators | [Run worked examples](simulations/README.md) |
+| Django and REST Framework | 6 student apps with a shared login and three REST APIs | [Set up the web apps](#start-on-windows) · [Build a Django feature](BUILD.md) |
+| Python | 5 networking, 5 operating systems and 2 DSA simulators | [Run worked examples](simulations/README.md) |
 | Java | 6 programs covering graphs, heaps, indexing, queues, bills and memory | [Run Java source files](java/README.md) |
 | C++ | 6 programs covering streaming, routes, intervals, matching, trees and resource safety | [Build C++17 examples](cpp/README.md) |
 
-![CampusKit home with interview practice, four student tools and two simulation sections](previews/campus.png)
+![CampusKit home with an offline lab, student tools and a notebook](previews/campus.png)
+
+## Quick demo without installing dependencies
+
+With Python 3.11 or newer, run these from the repository root.
+
+```sh
+cd mini_projects
+python -m simulations
+python -m simulations edits kitten sitting
+python -m simulations pages fifo 4
+```
+
+Expect three edits in the first example and ten page faults in the second. For a fresh Django setup, start from the repository root again. To update an existing installation, activate the environment, run `python manage.py migrate` inside `mini_projects`, then restart the server.
 
 ## Start on Windows
 
@@ -44,6 +57,7 @@ Create an account named `demo` through the web app with a password you choose. I
 
 | App | Try this | Code |
 | --- | --- | --- |
+| [Lab notebook](http://127.0.0.1:8000/lab/notebook/) | Compare page faults with three and four frames. Replay a run in the REST API. | [Walkthrough and API requests](lab/README.md) |
 | [Interview practice](http://127.0.0.1:8000/practice/) | Work through an example, save a difficult question, retry it and export your results. | [Quiz and API guide](practice/README.md) |
 | [Applications](http://127.0.0.1:8000/applications/) | Save a Python internship, change the stage and filter by company. | [Views](applications/views.py) |
 | [Expenses](http://127.0.0.1:8000/spending/) | Add ₹25.25 and ₹0.10. Check that the monthly total is ₹25.35, then export a CSV. | [Monthly statements](spending/views.py) |
@@ -56,9 +70,9 @@ Create an account named `demo` through the web app with a password you choose. I
 
 ## Computer science simulations
 
-The [six Python simulators](simulations/README.md) cover IPv4 addressing, fragmentation, route selection, CPU scheduling, page replacement and disk movement. Use the [web lab](http://127.0.0.1:8000/lab/) without signing in or run them at the command line with no packages installed.
+The [twelve Python simulators](simulations/README.md) cover IPv4, traffic limits, CPU and disk scheduling, memory, deadlocks, edit distance and histogram rectangles. Use the [web lab](http://127.0.0.1:8000/lab/) without signing in or run them at the command line with no packages installed.
 
-## Try the REST API
+## Try the jobs REST API
 
 Sign in through the web interface, then open the [browsable jobs API](http://127.0.0.1:8000/api/jobs/). The [viewset](applications/api.py) and HTML tracker use the same table. Use the HTML form inside the browsable API to create a job, or submit this JSON in the raw data tab.
 
