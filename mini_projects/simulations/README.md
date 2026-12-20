@@ -14,7 +14,9 @@ Change the prefix to /31 without `--split` to model point-to-point addressing. T
 
 ## Operating systems
 
-![CPU scheduler showing round-robin statistics and execution order](../previews/cpu.png)
+In the [web lab](http://127.0.0.1:8000/lab/cpu/), enter a workload once. The comparison table runs the same input under every policy for that simulator. Read the highlighted row first, then inspect the detailed trace below. For the default CPU workload, compare how SRTF and round robin affect first response time.
+
+![CPU scheduler showing policy comparisons, round-robin statistics and execution order](../previews/cpu.png)
 
 | Run | What to check |
 | --- | --- |
