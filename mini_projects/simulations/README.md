@@ -14,6 +14,8 @@ Change the prefix to /31 without `--split` to model point-to-point addressing. T
 
 ## Operating systems
 
+![CPU scheduler showing round-robin statistics and execution order](../previews/cpu.png)
+
 | Run | What to check |
 | --- | --- |
 | `python -m simulations.cpu rr --quantum 2` | A runs for two ticks. B and C arrive before A returns to the tail. C waits two ticks and finishes at time 5. |

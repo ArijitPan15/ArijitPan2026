@@ -2,6 +2,8 @@
 
 A collection of small projects for students learning backend development. The Django apps share one login, one SQLite database and one local development server. All examples are AI-assisted learning projects.
 
+![CampusKit home with four student tools and two simulation sections](previews/campus.png)
+
 ## Start on Windows
 
 From the repository root in **Command Prompt** with Python 3.11–3.13 installed, run the following commands.
