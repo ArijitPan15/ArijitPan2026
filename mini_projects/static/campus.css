@@ -1,0 +1,70 @@
+:root {
+  --ink:#142f31; --sub:#4b6465; --teal:#006857; --border:#d3dfda;
+  --pale:#dff3e9; --paper:#f6f7f2; --shadow:0 6px 22px #1c392f08;
+  color-scheme:light; font:16px/1.5 system-ui,sans-serif; color:var(--ink);
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); overflow-wrap:anywhere }
+.wrap { width:min(1140px,92%); margin:auto }
+.skip { position:absolute; left:-9999px }
+.skip:focus { left:1rem; background:white; z-index:2 }
+header { background:white; border-bottom:1px solid var(--border) }
+.bar,nav,.brand,.actions,.row { display:flex; align-items:center; flex-wrap:wrap; gap:1rem }
+.bar,.row { justify-content:space-between; padding:1rem 0 }
+.brand { color:var(--ink); font-size:1.25rem; font-weight:800; gap:.6rem; letter-spacing:-.05em }
+.brand span { background:var(--teal); color:white; border-radius:12px 12px 2px; padding:.2rem .68rem }
+nav { font-size:.9rem; gap:.8rem }
+main.wrap { padding:clamp(1.6rem,4vw,3.4rem) 0; min-height:72vh }
+a,.link { color:var(--teal); font-weight:650; text-decoration:underline; text-underline-offset:4px }
+nav a,.btn,.brand,.card { text-decoration:none }
+a:hover,.link:hover { text-decoration:underline }
+h1,h2,h3,p { margin:0 0 .8rem }
+h1,h2,h3 { line-height:1.12; letter-spacing:-.035em }
+h1 { font-size:clamp(2rem,4vw,3.4rem) }
+h2 { font-size:1.4rem }
+h3 { font-size:1.1rem }
+p,small,.helptext,footer { color:var(--sub) }
+.eyebrow { text-transform:uppercase; font-size:.75rem; font-weight:750; letter-spacing:.11em; color:var(--teal) }
+.hero { background:var(--ink); padding:clamp(1.4rem,5vw,3.5rem); border-radius:24px; color:white; margin-bottom:1.4rem; position:relative; isolation:isolate; overflow:hidden }
+.hero p,.hero a { color:#caeade; max-width:38rem }
+.hero .eyebrow { color:#ccf386; margin-bottom:1.5rem }
+.hero .btn { background:#ccf386; color:var(--ink) }
+.hero .actions { margin-top:1.6rem }
+.hero::after { content:""; position:absolute; height:26rem; width:26rem; border-radius:50%; border:2.6rem double #96e19e28; right:-6rem; bottom:-16rem; box-shadow:0 0 0 2rem #96e19e14,0 0 0 4rem #96e19e0a; z-index:-1 }
+.panel,.card { background:white; padding:clamp(1rem,2.2vw,1.7rem); border:1px solid var(--border); border-radius:18px; min-width:0; box-shadow:var(--shadow) }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:1rem }
+.card { font-weight:400; color:var(--ink) }
+.card:hover { border-color:var(--teal); text-decoration:none; box-shadow:0 8px 26px #163f3114 }
+.card strong { color:var(--teal); display:block; margin-top:1.5rem }
+.narrow { max-width:32rem; margin:auto }
+.split { display:grid; gap:1.4rem; grid-template-columns:minmax(280px,1fr) minmax(0,2fr); align-items:start; margin-top:1.7rem }
+.stack { display:grid; gap:1rem; min-width:0 }
+label { display:block; font-size:.9rem; font-weight:650; margin:.9rem 0 .3rem }
+input,textarea,select,button,.btn { border-radius:9px; border:1px solid #a7bcb5; padding:.65rem .8rem; font:inherit; color:var(--ink); background:white; max-width:100% }
+input,textarea,select { width:100% }
+input[type=checkbox] { width:auto }
+textarea { resize:vertical }
+button,.btn { display:inline-block; color:white; background:var(--teal); border:0; cursor:pointer; font-weight:650 }
+button:hover,.btn:hover { background:#11413b; text-decoration:none }
+form>button { margin:1rem 0 .4rem }
+.row form>button,nav form>button,.actions form>button { margin:0 }
+.link,.link:hover { background:transparent; padding:.5rem 0 }
+.danger,.errorlist { color:#a32a28 }
+.helptext,.errorlist,footer { font-size:.86rem }
+ul { padding-left:1.2rem }
+.notice,.chip { background:var(--pale); color:#105847; border-radius:10px; padding:.75rem 1rem }
+.chip { padding:.3rem .7rem; font-size:.83rem; display:inline-block; font-weight:650 }
+.row + .row { border-top:1px solid var(--border) }
+.scroll { overflow-x:auto }
+table { border-collapse:collapse; width:100%; text-align:left; font-size:.94rem; font-variant-numeric:tabular-nums }
+th,td { border-bottom:1px solid var(--border); padding:.7rem .5rem; white-space:nowrap }
+th { color:var(--sub); background:var(--paper) }
+summary { cursor:pointer; font-weight:650 }
+:focus-visible { outline:3px solid #df8217; outline-offset:3px }
+footer.wrap { border-top:1px solid var(--border); padding:1.4rem 0 2rem }
+@media (max-width:760px) {
+  .split { grid-template-columns:minmax(0,1fr) }
+  .bar { gap:.3rem }
+  nav { gap:.3rem .9rem }
+  .row { gap:.6rem }
+}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">CampusKit &nbsp; / &nbsp; Student workspace</p>
+  {% if user.is_authenticated %}
+    <h1>Hi, {{ user.username }}.</h1>
+    <p>Your personal workspace is ready.</p>
+  {% else %}
+    <h1>Make time for what’s next.</h1>
+    <p>Open a personal workspace on this computer. Your records stay in a local SQLite database.</p>
+    <div class="actions"><a class="btn" href="{% url 'join' %}">Create an account</a><a href="{% url 'login' %}">Sign in</a></div>
+  {% endif %}
+</section>
+<section class="cards" aria-label="Projects">
+</section>
+{% endblock %}

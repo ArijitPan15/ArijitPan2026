@@ -1,0 +1,30 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Home{% endblock %} · CampusKit</title>
+  <link rel="stylesheet" href="{% static 'campus.css' %}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="{% url 'home' %}"><span aria-hidden="true">C</span> CampusKit</a>
+      <nav aria-label="Projects">
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Sign out</button></form>
+        {% else %}
+          <a href="{% url 'login' %}">Sign in</a><a class="btn" href="{% url 'join' %}">Join</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="wrap">CampusKit &nbsp;/&nbsp; Local workspace &nbsp;·&nbsp; Times in IST</footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.sqlite3*
+.venv/
+.env
+.local-key
+.ruff_cache/
+*.class
+build/
+*.exe
+a.out
+staticfiles/
