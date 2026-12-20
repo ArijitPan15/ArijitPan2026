@@ -5,6 +5,12 @@
 {% block content %}
 <p class="eyebrow">Simulation history &nbsp;/&nbsp; {{ user.username }}</p>
 <div class="row lab-title"><h1>Lab notebook</h1><a class="btn" href="{% url 'lab:index' %}">New experiment →</a></div>
+<form class="panel pair-picker" method="get">
+  {% for field in filters %}<div>{{ field.as_field_group }}</div>{% endfor %}
+  <button>Search</button>
+  <a href="{% url 'lab:notebook' %}">Clear</a>
+</form>
+<div class="row"><strong>{{ page.paginator.count }} saved run{{ page.paginator.count|pluralize }}</strong></div>
 <div class="stack">
 {% for item in page %}
   <article class="panel">
@@ -24,10 +30,12 @@
     </div>
   </article>
 {% empty %}
+  {% if filters.has_changed %}<p class="panel">No matching runs. Clear the filters or try another search.</p>{% else %}
   <section class="panel"><h2>Record your first experiment</h2>
     <p>Open a simulator, calculate a result, then choose Save this result.</p>
     <a href="{% url 'lab:run' 'pages' %}">Try page replacement →</a>
   </section>
+  {% endif %}
 {% endfor %}
 </div>
 {% if page.paginator.num_pages > 1 %}

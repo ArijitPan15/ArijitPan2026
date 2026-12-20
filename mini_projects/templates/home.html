@@ -48,15 +48,27 @@
   </a>
   <a class="card" href="{% url 'lab:index' %}">
     <p class="eyebrow">05 &nbsp;/&nbsp; Networking</p>
-    <h2>IPv4 lab</h2>
-    <p>Find subnet boundaries, split packets and compare routing table entries.</p>
+    <h2>Networks &amp; traffic</h2>
+    <p>Design subnets, split packets, choose routes and trace rate limits.</p>
     <strong>Try an example →</strong>
   </a>
   <a class="card" href="{% url 'lab:run' 'cpu' %}">
     <p class="eyebrow">06 &nbsp;/&nbsp; Operating systems</p>
     <h2>Scheduling &amp; memory</h2>
-    <p>Compare process timelines, page faults and disk head movement.</p>
+    <p>Compare schedulers, translate memory addresses and detect deadlocks.</p>
     <strong>Run a simulation →</strong>
+  </a>
+  <a class="card" href="{% url 'lab:run' 'edits' %}">
+    <p class="eyebrow">07 &nbsp;/&nbsp; Algorithms</p>
+    <h2>Algorithm visualizer</h2>
+    <p>Step through an edit path or find the largest rectangle beneath a histogram.</p>
+    <strong>Explore the diagrams →</strong>
+  </a>
+  <a class="card" href="{% url 'lab:notebook' %}">
+    <p class="eyebrow">08 &nbsp;/&nbsp; Experiments</p>
+    <h2>Lab notebook</h2>
+    <p>Record an observation, replay a simulation and compare measurements.</p>
+    <strong>Open notebook →</strong>
   </a>
 </section>
 {% endblock %}

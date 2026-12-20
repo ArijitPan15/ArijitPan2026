@@ -10,7 +10,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe
 
 from .catalog import TOOLS, evaluate
-from .forms import SaveForm
+from .forms import SaveForm, SearchForm
 from .models import Entry
 from .views import render_run
 
@@ -23,9 +23,10 @@ def owned(user, pk):
 @login_required
 @require_safe
 def index(request):
-    entries = Entry.objects.for_user(request.user)
+    filters = SearchForm(request.GET)
+    entries = filters.results(Entry.objects.for_user(request.user))
     page = Paginator(entries, 10).get_page(request.GET.get("page"))
-    return render(request, "lab/notebook.html", {"page": page})
+    return render(request, "lab/notebook.html", {"page": page, "filters": filters})
 
 
 @never_cache

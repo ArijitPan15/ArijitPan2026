@@ -67,3 +67,19 @@ class NotebookTests(TestCase):
     def test_script_text_escaped(self):
         self.client.post(self.save, {**self.data, "notes": "<script>bad()</script>"})
         self.assertContains(self.client.get(self.index), "&lt;script&gt;bad()")
+
+    def test_filters_search_notes_and_preserve_pagination(self):
+        for i in range(11):
+            Entry.record(self.me, evaluate("edits"), f"Trial {i}", "word length")
+        Entry.record(self.me, evaluate("cpu"), "Word length")
+        response = self.client.get(self.index, {"tool": "edits", "q": "WORD"})
+        self.assertContains(response, "11 saved runs")
+        self.assertContains(response, "tool=edits&amp;q=WORD&amp;page=2")
+        self.assertEqual(len(response.context["page"]), 10)
+        self.assertContains(
+            self.client.get(self.index, {"tool": "tlb", "q": "Another"}),
+            "No matching runs",
+        )
+        self.assertContains(
+            self.client.get(self.index, {"tool": "bogus"}), "Select a valid choice"
+        )
