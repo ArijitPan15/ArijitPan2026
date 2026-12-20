@@ -1,9 +1,10 @@
 from django.contrib.auth import views as auth
-from django.urls import path
+from django.urls import include, path
 
 from . import views
 
 urlpatterns = [
+    path("applications/", include("applications.urls")),
     path("", views.home, name="home"),
     path("join/", views.signup, name="join"),
     path(

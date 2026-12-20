@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Applications{% endblock %}
+{% block content %}
+<p class="eyebrow">01 &nbsp;/&nbsp; Jobs</p>
+<h1>Application tracker</h1>
+<p>Follow-ups appear first. Keep your next step in the notes.</p>
+<div class="split">
+  <section class="panel" id="editor">
+    <h2>{% if editing %}Edit application{% else %}New application{% endif %}</h2>
+    <form method="post">{% csrf_token %}{{ form.as_div }}<button>Save application</button></form>
+    {% if editing %}<a href="{% url 'applications:index' %}">Cancel</a>{% endif %}
+  </section>
+  <div class="stack">
+    <form class="panel actions" action="{% url 'applications:index' %}" method="get">
+      <div><label for="q">Company or role</label><input id="q" type="search" name="q" maxlength="100" value="{{ q }}"></div>
+      <div><label for="filter">Stage</label><select id="filter" name="stage">
+        <option value="">All stages</option>
+        {% for key,value in stages %}<option value="{{ key }}" {% if stage == key %}selected{% endif %}>{{ value }}</option>{% endfor %}
+      </select></div>
+      <button>Filter</button><a href="{% url 'applications:index' %}">Clear</a>
+    </form>
+    {% for job in jobs %}
+    <article class="panel">
+      <div class="row"><h2>{{ job.company }}</h2><span class="chip">{{ job.get_stage_display }}</span></div>
+      <h3>{{ job.role }}</h3>
+      {% if job.follow_up %}<p>Follow up by {{ job.follow_up|date:"j M Y" }}
+        {% if job.follow_up <= today and job.stage != "closed" %}<strong class="danger"> · Due</strong>{% endif %}</p>{% endif %}
+      {% if job.notes %}<p>{{ job.notes|linebreaksbr }}</p>{% endif %}
+      <div class="row"><a href="{% url 'applications:edit' job.pk %}#editor">Edit</a>
+        <details><summary class="danger">Remove</summary><form method="post" action="{% url 'applications:remove' job.pk %}">{% csrf_token %}<button>Confirm removal</button></form></details>
+      </div>
+    </article>
+    {% empty %}<p class="panel">{% if q or stage %}No matching applications. Clear the filters to see all records.{% else %}Save your first role to start tracking it here.{% endif %}</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}
