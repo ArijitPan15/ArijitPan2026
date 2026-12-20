@@ -40,3 +40,45 @@ class LabViews(SimpleTestCase):
     def test_invalid_tools(self):
         self.assertEqual(self.client.get("/lab/unknown/").status_code, 404)
         self.assertEqual(self.client.post("/lab/").status_code, 405)
+
+
+class OSViews(SimpleTestCase):
+    def test_default_results(self):
+        for slug, answer in [
+            ("cpu", "3.33 ticks"),
+            ("pages", "9 faults"),
+            ("disk", "331 cylinders"),
+        ]:
+            self.assertContains(self.client.get(f"/lab/{slug}/"), answer)
+
+    def test_change_capacity(self):
+        response = self.client.get(
+            "/lab/pages/",
+            {"capacity": 4, "policy": "fifo", "sequence": "1,2,3,4,1,2,5,1,2,3,4,5"},
+        )
+        self.assertContains(response, "10 faults")
+
+    def test_bad_sequence(self):
+        response = self.client.get(
+            "/lab/pages/", {"capacity": 2, "policy": "fifo", "sequence": "3 x 2"}
+        )
+        self.assertContains(response, "Separate whole numbers")
+
+    def test_bad_jobs(self):
+        res = self.client.get(
+            "/lab/cpu/", {"jobs": "A 0 5\nA 1 4", "policy": "rr", "quantum": 2}
+        )
+        self.assertContains(res, "IDs must be unique")
+
+    def test_invalid_cylinder(self):
+        res = self.client.get(
+            "/lab/disk/",
+            {
+                "head": 204,
+                "cylinders": 200,
+                "requests": "30",
+                "direction": "down",
+                "policy": "clook",
+            },
+        )
+        self.assertContains(res, "last cylinder")

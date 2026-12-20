@@ -7,7 +7,7 @@ from django.http import Http404
 from django.shortcuts import render
 from django.views.decorators.http import require_safe
 
-from simulations import fragments, routes, subnets
+from simulations import cpu, disk, fragments, pages, routes, subnets
 
 
 @dataclass(frozen=True)
@@ -95,7 +95,101 @@ class RoutingForm(forms.Form):
         ]
 
 
-TOOLS = {"subnets": SubnetForm, "fragments": FragmentForm, "routes": RoutingForm}
+def numbers(text):
+    try:
+        return [int(v) for v in text.replace(",", " ").split()]
+    except ValueError:
+        raise ValueError("Separate whole numbers with spaces or commas.") from None
+
+
+class CPUForm(forms.Form):
+    name = "CPU scheduling"
+    hint = "Enter one process per line as name, arrival and burst, separated by spaces. A quantum only affects round robin."
+    jobs = forms.CharField(
+        widget=forms.Textarea(attrs={"rows": 5}), max_length=1700, initial=cpu.SAMPLE
+    )
+    policy = forms.ChoiceField(choices=cpu.POLICIES, initial="rr")
+    quantum = forms.IntegerField(min_value=1, max_value=5000, initial=2)
+
+    def calculate(self):
+        data = self.cleaned_data
+        trace, stats = cpu.schedule(
+            cpu.parse(data["jobs"]), data["policy"], data["quantum"]
+        )
+        wait = sum(r.waiting for r in stats) / len(stats)
+        return f"Mean waiting time · {wait:.2f} ticks", [
+            Table(
+                "Per process",
+                ("ID", "Finish", "Turnaround", "Waiting", "Response"),
+                stats,
+            ),
+            Table("Execution order", ("Process", "Start", "End"), trace),
+        ]
+
+
+class PageForm(forms.Form):
+    name = "Page replacement"
+    hint = "Enter the page sequence in order. Compare FIFO with 3 and 4 frames. Optimal uses the entire future sequence."
+    sequence = forms.CharField(
+        max_length=4000, initial=pages.SAMPLE, widget=forms.Textarea(attrs={"rows": 3})
+    )
+    capacity = forms.IntegerField(label="Frames", min_value=1, max_value=32, initial=3)
+    policy = forms.ChoiceField(choices=pages.POLICIES, initial="fifo")
+
+    def calculate(self):
+        data = self.cleaned_data
+        trace = pages.simulate(
+            numbers(data["sequence"]), data["capacity"], data["policy"]
+        )
+        hits = sum(s.hit for s in trace)
+        rows = [
+            (
+                s.page,
+                " · ".join(map(str, s.frames)),
+                "Hit" if s.hit else "Fault",
+                s.evicted if s.evicted is not None else "—",
+            )
+            for s in trace
+        ]
+        return f"{len(trace) - hits} faults · {hits} hits", [
+            Table(
+                "Memory after each request",
+                ("Page", "Frames", "Result", "Evicted"),
+                rows,
+            )
+        ]
+
+
+class DiskForm(forms.Form):
+    name = "Disk scheduling"
+    hint = "Requests are cylinder numbers starting at zero. Both end-to-end wraps and travel to the disk boundary count as movement."
+    requests = forms.CharField(
+        max_length=3000, initial=disk.SAMPLE, widget=forms.Textarea(attrs={"rows": 3})
+    )
+    head = forms.IntegerField(label="Starting cylinder", min_value=0, initial=53)
+    cylinders = forms.IntegerField(min_value=1, max_value=100000, initial=200)
+    direction = forms.ChoiceField(
+        choices=[("up", "Higher first"), ("down", "Lower first")], initial="up"
+    )
+    policy = forms.ChoiceField(choices=disk.POLICIES, initial="scan")
+
+    def calculate(self):
+        data = self.cleaned_data.copy()
+        data["requests"] = numbers(data["requests"])
+        trace = disk.schedule(**data)
+        return f"Total movement · {sum(m.distance for m in trace)} cylinders", [
+            Table("Head movement", ("From", "To", "Reason", "Distance"), trace)
+        ]
+
+
+TOOLS = {
+    "subnets": SubnetForm,
+    "fragments": FragmentForm,
+    "routes": RoutingForm,
+    "cpu": CPUForm,
+    "pages": PageForm,
+    "disk": DiskForm,
+}
 
 
 @require_safe
