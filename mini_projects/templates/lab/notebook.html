@@ -10,7 +10,7 @@
   <button>Search</button>
   <a href="{% url 'lab:notebook' %}">Clear</a>
 </form>
-<div class="row"><strong>{{ page.paginator.count }} saved run{{ page.paginator.count|pluralize }}</strong></div>
+<div class="row"><strong>{{ page.paginator.count }} saved run{{ page.paginator.count|pluralize }}</strong><a href="{% url 'notebook-api:entry-list' %}">Browse the notebook API →</a></div>
 <div class="stack">
 {% for item in page %}
   <article class="panel">
