@@ -15,6 +15,7 @@
       {% if progress.saved %}<button class="link" name="saved" value="0">Remove bookmark</button>
       {% else %}<button class="link" name="saved" value="1">Save for later</button>{% endif %}
     </form>
+    <a href="{% url 'practice-api:item' item.key %}">Try this question in the REST API →</a>
   </article>
   <aside class="stack">
     <section class="panel">
