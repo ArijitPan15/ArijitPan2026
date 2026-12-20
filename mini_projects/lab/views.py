@@ -7,7 +7,7 @@ from django.http import Http404
 from django.shortcuts import render
 from django.views.decorators.http import require_safe
 
-from simulations import cpu, disk, fragments, pages, routes, subnets
+from simulations import comparison, cpu, disk, fragments, pages, routes, subnets
 
 
 @dataclass(frozen=True)
@@ -15,6 +15,8 @@ class Table:
     title: str
     columns: tuple
     rows: list
+    selected: str = ""
+    caption: str = ""
 
 
 class SubnetForm(forms.Form):
@@ -113,11 +115,26 @@ class CPUForm(forms.Form):
 
     def calculate(self):
         data = self.cleaned_data
-        trace, stats = cpu.schedule(
-            cpu.parse(data["jobs"]), data["policy"], data["quantum"]
-        )
+        jobs = cpu.parse(data["jobs"])
+        trace, stats = cpu.schedule(jobs, data["policy"], data["quantum"])
+        alternatives = comparison.processors(jobs, data["quantum"])
         wait = sum(r.waiting for r in stats) / len(stats)
         return f"Mean waiting time · {wait:.2f} ticks", [
+            Table(
+                "Compare CPU policies",
+                ("Policy", "Wait", "Turnaround", "Response"),
+                [
+                    (
+                        row.policy,
+                        f"{row.waiting:.2f}",
+                        f"{row.turnaround:.2f}",
+                        f"{row.response:.2f}",
+                    )
+                    for row in alternatives
+                ],
+                data["policy"].upper(),
+                "Mean times in ticks. A shorter wait can come with a slower first response.",
+            ),
             Table(
                 "Per process",
                 ("ID", "Finish", "Turnaround", "Waiting", "Response"),
@@ -138,9 +155,9 @@ class PageForm(forms.Form):
 
     def calculate(self):
         data = self.cleaned_data
-        trace = pages.simulate(
-            numbers(data["sequence"]), data["capacity"], data["policy"]
-        )
+        sequence = numbers(data["sequence"])
+        trace = pages.simulate(sequence, data["capacity"], data["policy"])
+        alternatives = comparison.memory(sequence, data["capacity"])
         hits = sum(s.hit for s in trace)
         rows = [
             (
@@ -153,10 +170,20 @@ class PageForm(forms.Form):
         ]
         return f"{len(trace) - hits} faults · {hits} hits", [
             Table(
+                "Compare replacement policies",
+                ("Policy", "Faults", "Hits", "Hit rate"),
+                [
+                    (r.policy, r.faults, r.hits, f"{r.hit_percent:.1f}%")
+                    for r in alternatives
+                ],
+                data["policy"].upper(),
+                "OPT uses future requests as a lower bound on page faults.",
+            ),
+            Table(
                 "Memory after each request",
                 ("Page", "Frames", "Result", "Evicted"),
                 rows,
-            )
+            ),
         ]
 
 
@@ -177,8 +204,17 @@ class DiskForm(forms.Form):
         data = self.cleaned_data.copy()
         data["requests"] = numbers(data["requests"])
         trace = disk.schedule(**data)
+        selected = data.pop("policy")
+        alternatives = comparison.drives(**data)
         return f"Total movement · {sum(m.distance for m in trace)} cylinders", [
-            Table("Head movement", ("From", "To", "Reason", "Distance"), trace)
+            Table(
+                "Compare disk policies",
+                ("Policy", "Total distance", "Longest move"),
+                alternatives,
+                selected.upper(),
+                "Distances are in cylinders. FCFS and SSTF ignore the initial sweep direction.",
+            ),
+            Table("Head movement", ("From", "To", "Reason", "Distance"), trace),
         ]
 
 

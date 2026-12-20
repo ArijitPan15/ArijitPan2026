@@ -68,3 +68,4 @@ footer.wrap { border-top:1px solid var(--border); padding:1.4rem 0 2rem }
   nav { gap:.3rem .9rem }
   .row { gap:.6rem }
 }
+tr.selected { background:var(--pale); color:#144e3f; font-weight:700 }

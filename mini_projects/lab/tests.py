@@ -82,3 +82,22 @@ class OSViews(SimpleTestCase):
             },
         )
         self.assertContains(res, "last cylinder")
+
+
+class ComparisonViews(SimpleTestCase):
+    def test_default_comparisons(self):
+        for slug, selected, count in [
+            ("cpu", "RR", 4),
+            ("pages", "FIFO", 4),
+            ("disk", "SCAN", 6),
+        ]:
+            response = self.client.get(f"/lab/{slug}/")
+            self.assertContains(response, f"{selected} · selected", count=1)
+            self.assertEqual(len(response.context["tables"][0].rows), count)
+
+    def test_custom_input_is_shared_across_all_rows(self):
+        response = self.client.get(
+            "/lab/pages/", {"sequence": "9,9,9", "capacity": 1, "policy": "lru"}
+        )
+        self.assertContains(response, "LRU · selected", count=1)
+        self.assertContains(response, "66.7%", count=4)
