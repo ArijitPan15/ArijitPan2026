@@ -71,6 +71,10 @@ def java(folder):
         smoke(["java", "-cp", folder, name], marker, invalid)
         print(f"PASS Java   {name}", flush=True)
 
+    from practice.checks.native import check_java
+
+    check_java(folder, compiler)
+
 
 def cpp(folder):
     compiler = os.environ.get("CXX", "g++")
