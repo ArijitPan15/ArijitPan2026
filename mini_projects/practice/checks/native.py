@@ -49,3 +49,34 @@ def check_java(folder, compiler):
         timeout=90,
     )
     verify(["java", "-cp", folder, "PracticeOutput"], items)
+
+
+def check_cpp(folder, compiler, extension):
+    from practice.topics import cpp
+
+    items = examples(cpp.SKILLS)
+    file = folder / "predictions.cpp"
+    exe = folder / ("predictions" + extension)
+    headers = "".join(
+        f"#include <{name}>\n"
+        for name in ["iostream", "algorithm", "stack", "map", "vector"]
+    )
+    file.write_text(
+        headers + "int main(){\n" + source(items) + "\n}\n", encoding="utf-8"
+    )
+    subprocess.run(
+        [
+            compiler,
+            "-std=c++17",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-pedantic",
+            file,
+            "-o",
+            exe,
+        ],
+        check=True,
+        timeout=90,
+    )
+    verify([exe], items)

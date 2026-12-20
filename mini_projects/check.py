@@ -106,6 +106,10 @@ def cpp(folder):
         smoke([binary], marker, invalid)
         print(f"PASS C++    {name}", flush=True)
 
+    from practice.checks.native import check_cpp
+
+    check_cpp(folder, compiler, EXE)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
