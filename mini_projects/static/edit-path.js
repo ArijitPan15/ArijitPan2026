@@ -11,6 +11,13 @@
       cell.classList.toggle("walked", position <= step);
       cell.classList.toggle("current", position === step);
     });
+    // Scroll only the grid. Keep the slider and surrounding page in place.
+    const grid = section.querySelector(".scroll");
+    const cell = section.querySelector(".current").getBoundingClientRect();
+    const viewport = grid.getBoundingClientRect();
+    const fixed = grid.querySelector("th").getBoundingClientRect().width;
+    if (cell.right > viewport.right) grid.scrollLeft += cell.right - viewport.right + 4;
+    if (cell.left < viewport.left + fixed) grid.scrollLeft -= viewport.left + fixed - cell.left + 4;
     moves.forEach((move, i) => { move.hidden = i !== step; });
     moves[step].value = step;
     range.setAttribute("aria-valuetext", step + " / " + range.max + " · " + moves[step].textContent);

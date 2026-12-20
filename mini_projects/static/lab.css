@@ -18,3 +18,7 @@
 .walk-control input {accent-color:var(--teal); padding:.4rem 0}
 .edit-moves {color:var(--teal); margin:.4rem 0; padding-left:2rem; font-weight:650}
 .skyline {display:block; margin:auto; font:14px system-ui,sans-serif; fill:var(--sub)}
+@media(max-width:520px) {
+  .matrix {font-size:.85rem; border-spacing:2px}
+  .matrix td,.matrix th {min-width:1.7rem; padding:.35rem .18rem}
+}

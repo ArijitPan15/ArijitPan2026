@@ -144,3 +144,37 @@ class CampusBrowser(StaticLiveServerTestCase):
         self.assertIn(
             ",solved,yes,2,1,", download.value.path().read_text(encoding="utf-8")
         )
+
+    def test_mobile_algorithm_controls(self):
+        page = self.page
+        page.set_viewport_size({"width": 360, "height": 800})
+        for slug in ("vlsm", "bucket", "waits", "tlb", "skyline", "edits"):
+            page.goto(self.live_server_url + f"/lab/{slug}/")
+            expect(page.get_by_role("status")).to_be_visible()
+            self.assertTrue(
+                page.evaluate(
+                    "document.documentElement.scrollWidth === window.innerWidth"
+                ),
+                slug,
+            )
+        page.get_by_label("Target").fill("sitting on a bench")
+        page.get_by_role("button", name="Calculate").click()
+        slider = page.get_by_label("Trace the path")
+        grid = page.get_by_role("region", name="Edit distance matrix")
+        expect(slider).to_be_visible()
+        self.assertTrue(grid.evaluate("node => node.scrollLeft > 0"))
+        slider.press("Home")
+        expect(page.locator(".matrix .current")).to_have_text("0")
+        self.assertEqual(grid.evaluate("node => node.scrollLeft"), 0)
+        slider.press("ArrowRight")
+        expect(page.locator(".matrix .current")).to_have_attribute("data-step", "1")
+        slider.press("End")
+        self.assertTrue(
+            grid.evaluate(
+                "node => node.querySelector('.current').getBoundingClientRect().right <= node.getBoundingClientRect().right"
+            )
+        )
+        page.get_by_role("link", name="Largest rectangle").click()
+        expect(
+            page.get_by_role("img", name="Histogram with maximum area 10")
+        ).to_be_visible()
