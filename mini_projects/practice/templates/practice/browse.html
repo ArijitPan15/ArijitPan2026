@@ -1,0 +1,28 @@
+{% extends "practice/base.html" %}
+{% block content %}
+<a href="{% url 'practice:index' %}">← Practice dashboard</a>
+<div class="row"><h1>Question bank</h1><span class="chip">{{ page.paginator.count }} match{{ page.paginator.count|pluralize:",es" }}</span></div>
+<form class="panel catalog-filters" method="get">
+  {% for field in form %}<div>{{ field.as_field_group }}</div>{% endfor %}
+  <button>Search</button>
+  <a href="{% url 'practice:browse' %}">Clear</a>
+</form>
+<section class="panel">
+{% for item,state in page %}
+  <div class="row">
+    <div>
+      <small>{{ item.track.title }} &nbsp;/&nbsp; {{ item.key }}</small><br>
+      <a href="{% url 'practice:solve' item.key %}">{{ item.skill.name }} · {{ item.number }}</a>
+    </div>
+    <span class="chip">{{ state|capfirst }}</span>
+  </div>
+{% empty %}<p>No matching questions. Change the subject, search or progress filter.</p>{% endfor %}
+</section>
+{% if page.paginator.num_pages > 1 %}
+<nav class="row" aria-label="Question pages">
+  {% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">← Previous</a>{% endif %}
+  <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">Next →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

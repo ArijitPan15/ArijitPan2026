@@ -5,6 +5,7 @@
   <h1>{% if stats.attempts %}Welcome back, {{ user.username }}.{% else %}Predict the output.{% endif %}</h1>
   <p>Work through short examples, check your reasoning and revisit mistakes. Each question has a hint and a worked solution.</p>
   <div class="actions">
+    <a href="{% url 'practice:browse' %}">Browse all questions</a>
     {% if suggestion %}<a class="btn" href="{% url 'practice:solve' suggestion.key %}">{% if stats.retry %}Review a mistake{% elif stats.attempts %}Continue practice{% else %}Try the first question{% endif %} →</a>
     {% else %}<strong>All questions solved</strong>{% endif %}
   </div>
@@ -25,6 +26,7 @@
     <progress max="{{ summary.total }}" value="{{ summary.solved }}" aria-label="{{ track.title }} solved"></progress>
     <small>{{ summary.solved }} of {{ summary.total }} solved · {{ summary.retry }} to retry</small>
     <div class="actions">
+      <a href="{% url 'practice:browse' %}?track={{ track.key }}">Browse</a>
       {% if next_item %}<a href="{% url 'practice:solve' next_item.key %}">{% if summary.retry %}Retry{% elif summary.solved %}Continue{% else %}Start{% endif %} →</a>
       {% else %}<span class="chip">Complete</span>{% endif %}
     </div>

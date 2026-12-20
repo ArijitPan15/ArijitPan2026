@@ -20,3 +20,8 @@ progress { display:block; width:100%; height:.65rem; accent-color:var(--teal); m
   .metrics strong { font-size:1.25rem }
   .snippet { font-size:.86rem; padding:1rem }
 }
+.catalog-filters { display:flex; flex-wrap:wrap; align-items:end; gap:.85rem; margin-bottom:1rem }
+.catalog-filters div { flex:1 1 175px; min-width:0 }
+.catalog-filters label,.catalog-filters button { margin-top:0; margin-bottom:0 }
+.catalog-filters label { margin-bottom:.4rem }
+.catalog-filters a { padding:.65rem 0 }

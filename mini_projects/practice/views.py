@@ -1,12 +1,13 @@
 from django import forms
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
 from django.http import Http404
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods, require_safe
 
-from .catalog import resolve
+from .catalog import TRACKS, resolve
 from .models import grade
 from .study import Workbook
 
@@ -98,3 +99,52 @@ def solve(request, key):
             "stats": book.summary(item.track.key),
         },
     )
+
+
+class SearchForm(forms.Form):
+    track = forms.ChoiceField(
+        choices=[("", "All subjects")] + [(t.key, t.title) for t in TRACKS],
+        required=False,
+        label="Subject",
+    )
+    mode = forms.ChoiceField(
+        choices=[
+            ("", "Any status"),
+            ("new", "New"),
+            ("retry", "To retry"),
+            ("solved", "Solved"),
+            ("saved", "Saved"),
+        ],
+        required=False,
+        label="Progress",
+    )
+    q = forms.CharField(
+        required=False,
+        max_length=64,
+        label="Concept or exercise ID",
+        widget=forms.TextInput(
+            attrs={"type": "search", "placeholder": "Try subnet or slicing-01"}
+        ),
+    )
+
+
+@login_required
+@require_safe
+def browse(request):
+    book = Workbook(request.user)
+    form = SearchForm(request.GET)
+    items = []
+    if form.is_valid():
+        search = form.cleaned_data["q"].casefold()
+        for item in book.select(
+            form.cleaned_data["track"] or None, form.cleaned_data["mode"] or "all"
+        ):
+            if (
+                search
+                and search
+                not in f"{item.key} {item.skill.name} {item.track.title}".casefold()
+            ):
+                continue
+            items.append((item, book.status(item)))
+    page = Paginator(items, 15).get_page(request.GET.get("page"))
+    return render(request, "practice/browse.html", {"form": form, "page": page})
