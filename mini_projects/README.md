@@ -36,6 +36,10 @@ python manage.py runserver
 
 Open [CampusKit](http://127.0.0.1:8000/) and choose **Create an account**. There are no shared credentials. Run `python manage.py test` in an activated environment or `.venv\Scripts\python manage.py test` on Windows. The tests use a separate database.
 
+## Try a populated dashboard
+
+Create an account named `demo` through the web app with a password you choose. In an activated environment run `python manage.py load_demo demo` and refresh the homepage. On Windows you can use `.venv\Scripts\python manage.py load_demo demo`. You should see one follow-up, ₹158.25 in monthly expenses and eight revision cards. The examples cover Python, Django, REST, Java, C++, DSA, networks and OS. The command leaves shared rooms available and refuses to overwrite existing records. Use another empty account by substituting its username.
+
 ## Projects
 
 | App | Try this | Code |
