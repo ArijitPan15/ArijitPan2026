@@ -12,9 +12,9 @@
       <a href="{% url 'practice:index' %}">{{ summary.practice.solved }} of {{ summary.practice.total }} solved · {{ summary.practice.retry }} to retry</a>
     </div>
   {% else %}
-    <h1>Make time for what’s next.</h1>
-    <p>Open a personal workspace on this computer. Your records stay in a local SQLite database.</p>
-    <div class="actions"><a class="btn" href="{% url 'join' %}">Create an account</a><a href="{% url 'login' %}">Sign in</a><a href="{% url 'practice:index' %}">Interview practice →</a></div>
+    <h1>Your computer science lab.</h1>
+    <p>Try 12 simulations without signing in. Create a local account to compare results, track applications and practise interview questions.</p>
+    <div class="actions"><a class="btn" href="{% url 'join' %}">Create an account</a><a href="{% url 'login' %}">Sign in</a><a href="{% url 'lab:run' 'edits' %}">Try a simulation →</a></div>
   {% endif %}
 </section>
 <section class="cards" aria-label="Projects">

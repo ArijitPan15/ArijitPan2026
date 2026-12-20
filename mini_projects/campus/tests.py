@@ -4,7 +4,11 @@ from django.test import Client, TestCase
 
 class AccountTests(TestCase):
     def test_landing(self):
-        self.assertContains(self.client.get("/"), "Create an account")
+        response = self.client.get("/")
+        self.assertContains(response, "Create an account")
+        self.assertContains(response, "12 simulations without signing in")
+        self.assertContains(response, 'href="/lab/edits/">Try a simulation')
+        self.assertContains(response, 'href="/lab/notebook/"')
 
     def test_signup_and_logout(self):
         password = "purple-chair-9421"
