@@ -1,0 +1,38 @@
+{% extends "practice/base.html" %}
+{% block title %}{{ item.skill.name }}{% endblock %}
+{% block content %}
+<nav aria-label="Practice navigation"><a href="{% url 'practice:index' %}">← All subjects</a><span>/</span>{{ item.track.title }}</nav>
+<div class="row"><h1>{{ item.skill.name }}</h1><span class="chip">{{ item.key }}</span></div>
+<div class="workbench">
+  <article class="panel">
+    <p class="eyebrow">Challenge {{ item.number|stringformat:"02d" }}</p>
+    <h2>{{ question.prompt }}</h2>
+    <pre class="snippet" tabindex="0"><code>{{ question.example }}</code></pre>
+    <details><summary>Show hint</summary><p>{{ item.skill.hint }}</p></details>
+  </article>
+  <aside class="stack">
+    <section class="panel">
+      {% if feedback %}
+      <div role="status">
+        {% if progress.last_correct %}<p class="eyebrow">Correct</p>{% else %}<p class="eyebrow danger">Try this again</p><p>Your answer was {{ progress.last_answer }}.</p>{% endif %}
+        <h2>Answer &nbsp; {{ question.answer }}</h2>
+        <p>{{ question.explanation }}</p>
+      </div>
+      <a href="{% url 'practice:solve' item.key %}">Try again</a>
+      {% else %}
+      <form method="post" action="{% url 'practice:solve' item.key %}">
+        {% csrf_token %}{{ form.as_div }}
+        <button>Check answer</button>
+      </form>
+      {% endif %}
+    </section>
+    <section class="panel">
+      <p class="eyebrow">{{ item.track.title }}</p>
+      <strong>{{ stats.solved }} of {{ stats.total }} solved</strong>
+      <progress value="{{ stats.solved }}" max="{{ stats.total }}" aria-label="Subject progress"></progress>
+      {% if suggestion %}<a href="{% url 'practice:solve' suggestion.key %}">Next new question →</a>
+      {% else %}<a href="{% url 'practice:index' %}">Choose another subject</a>{% endif %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

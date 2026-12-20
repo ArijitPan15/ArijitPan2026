@@ -1,0 +1,34 @@
+{% extends "practice/base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Interview practice &nbsp;/&nbsp; 8 subjects</p>
+  <h1>{% if stats.attempts %}Welcome back, {{ user.username }}.{% else %}Predict the output.{% endif %}</h1>
+  <p>Work through short examples, check your reasoning and revisit mistakes. Each question has a hint and a worked solution.</p>
+  <div class="actions">
+    {% if suggestion %}<a class="btn" href="{% url 'practice:solve' suggestion.key %}">{% if stats.retry %}Review a mistake{% elif stats.attempts %}Continue practice{% else %}Try the first question{% endif %} →</a>
+    {% else %}<strong>All questions solved</strong>{% endif %}
+  </div>
+</section>
+<div class="metrics">
+  <div><strong>{{ stats.solved }} / {{ stats.total }}</strong> Solved</div>
+  <div><strong>{{ stats.retry }}</strong> To retry</div>
+  <div><strong>{{ stats.attempts }}</strong> Attempts</div>
+  <div><strong>{% if stats.accuracy != None %}{{ stats.accuracy }}%{% else %}—{% endif %}</strong> Accuracy</div>
+</div>
+<h2>Choose a subject</h2>
+<section class="practice-grid">
+  {% for track,summary,next_item in tracks %}
+  <article class="panel study-card">
+    <span class="eyebrow">Track {{ forloop.counter|stringformat:"02d" }}</span>
+    <h3>{{ track.title }}</h3>
+    <p>{% for skill in track.skills %}{{ skill.name }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+    <progress max="{{ summary.total }}" value="{{ summary.solved }}" aria-label="{{ track.title }} solved"></progress>
+    <small>{{ summary.solved }} of {{ summary.total }} solved · {{ summary.retry }} to retry</small>
+    <div class="actions">
+      {% if next_item %}<a href="{% url 'practice:solve' next_item.key %}">{% if summary.retry %}Retry{% elif summary.solved %}Continue{% else %}Start{% endif %} →</a>
+      {% else %}<span class="chip">Complete</span>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

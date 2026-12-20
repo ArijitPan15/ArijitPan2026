@@ -1,0 +1,22 @@
+.metrics,.practice-grid,.workbench { display:grid; gap:1rem; grid-template-columns:repeat(4,minmax(0,1fr)) }
+.metrics { margin:1.5rem 0 2.4rem; background:#e2eee5; border-radius:16px; padding:1.25rem }
+.metrics div { color:#42635b; font-size:.9rem }
+.metrics strong { display:block; color:var(--ink); font-size:1.5rem; font-variant-numeric:tabular-nums }
+.study-card { display:flex; flex-direction:column }
+.study-card h3 { font-size:1.25rem }
+.study-card p { flex:1; font-size:.94rem }
+.study-card .actions { margin-top:1rem }
+.workbench { grid-template-columns:minmax(0,2fr) minmax(280px,1fr); align-items:start }
+.workbench h2 { font-size:1.35rem; line-height:1.3 }
+.workbench details p { margin:.7rem 0 0 }
+.snippet { background:#142f31; color:#e0ffe5; border-radius:12px; padding:1.3rem; line-height:1.75; font-size:.96rem; white-space:pre-wrap; overflow:auto; tab-size:4 }
+progress { display:block; width:100%; height:.65rem; accent-color:var(--teal); margin:.6rem 0 }
+@media(max-width:1050px) {
+  .practice-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:760px) {
+  .metrics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .workbench,.practice-grid { grid-template-columns:minmax(0,1fr) }
+  .metrics strong { font-size:1.25rem }
+  .snippet { font-size:.86rem; padding:1rem }
+}

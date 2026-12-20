@@ -1,0 +1,100 @@
+from django import forms
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.http import Http404
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.views.decorators.http import require_http_methods, require_safe
+
+from .catalog import resolve
+from .models import grade
+from .study import Workbook
+
+
+class EntryForm(forms.Form):
+    answer = forms.CharField(
+        max_length=13,
+        label="Your answer",
+        widget=forms.TextInput(
+            attrs={"autocomplete": "off", "placeholder": "Enter a whole number"}
+        ),
+    )
+    version = forms.IntegerField(
+        min_value=0, max_value=2147483647, widget=forms.HiddenInput
+    )
+
+    def __init__(self, question, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.question = question
+
+    def clean_answer(self):
+        value = self.cleaned_data["answer"]
+        try:
+            self.question.check(value)
+        except ValueError as exc:
+            raise forms.ValidationError(str(exc)) from exc
+        return value
+
+
+def exercise_or_404(key):
+    try:
+        return resolve(key)
+    except KeyError:
+        raise Http404 from None
+
+
+@login_required
+@require_safe
+def index(request):
+    book = Workbook(request.user)
+    return render(
+        request,
+        "practice/index.html",
+        {
+            "stats": book.summary(),
+            "tracks": list(book.cards()),
+            "suggestion": book.recommend(),
+        },
+    )
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def solve(request, key):
+    item = exercise_or_404(key)
+    question = item.question
+    book = Workbook(request.user)
+    row = book.rows.get(key)
+    version = row.attempts if row else 0
+    form = EntryForm(
+        question,
+        request.POST if request.method == "POST" else None,
+        initial={"version": version},
+    )
+    if request.method == "POST" and form.is_valid():
+        data = form.cleaned_data
+        if not grade(request.user, key, data["answer"], data["version"]):
+            messages.info(
+                request, "This answer form is out of date. Your score is unchanged."
+            )
+            return redirect("practice:solve", key=key)
+        return redirect(reverse("practice:solve", args=[key]) + "?result=1")
+    feedback = (
+        request.method == "GET" and version > 0 and request.GET.get("result") == "1"
+    )
+    suggestion = next(
+        (q for q in book.select(item.track.key, "new") if q.key != key), None
+    )
+    return render(
+        request,
+        "practice/solve.html",
+        {
+            "item": item,
+            "question": question,
+            "form": form,
+            "progress": row,
+            "feedback": feedback,
+            "suggestion": suggestion,
+            "stats": book.summary(item.track.key),
+        },
+    )
