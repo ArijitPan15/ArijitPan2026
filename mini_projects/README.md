@@ -49,6 +49,10 @@ Create an account named `demo` through the web app with a password you choose. I
 | [Revision cards](http://127.0.0.1:8000/recall/) | Write a question, reveal the answer and see how its next due date changes. | [Scheduling rule](recall/models.py) |
 | [Rooms](http://127.0.0.1:8000/rooms/) | Reserve tomorrow at 13:00. A second account can see the slot is taken without seeing your name. | [Database constraints](rooms/models.py) |
 
+## Interview practice
+
+[Try the interview practice bank](practice/README.md) with 40 concepts across eight subjects. From this directory, run `python -m practice --item slicing-01` for a first exercise or `python -m practice --list` to see the tracks.
+
 ## Computer science simulations
 
 The [six Python simulators](simulations/README.md) cover IPv4 addressing, fragmentation, route selection, CPU scheduling, page replacement and disk movement. Use the [web lab](http://127.0.0.1:8000/lab/) without signing in or run them at the command line with no packages installed.
