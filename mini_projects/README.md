@@ -1,15 +1,15 @@
 # CampusKit
 
-A collection of 22 small projects for students learning backend development and computer science. The Django apps share one login, one SQLite database and one local development server. All examples are AI-assisted learning projects.
+A collection of 23 small projects for students learning backend development and computer science. The Django apps share one login, one SQLite database and one local development server. All examples are AI-assisted learning projects.
 
 | Collection | Projects | Start here |
 | --- | --- | --- |
-| Django and REST Framework | 4 student apps with a shared login and one jobs API | [Set up the web apps](#start-on-windows) · [Build a Django feature](BUILD.md) |
+| Django and REST Framework | 5 student apps with a shared login and two REST APIs | [Set up the web apps](#start-on-windows) · [Build a Django feature](BUILD.md) |
 | Python | 3 networking and 3 operating systems simulators | [Run worked examples](simulations/README.md) |
 | Java | 6 programs covering graphs, heaps, indexing, queues, bills and memory | [Run Java source files](java/README.md) |
 | C++ | 6 programs covering streaming, routes, intervals, matching, trees and resource safety | [Build C++17 examples](cpp/README.md) |
 
-![CampusKit home with four student tools and two simulation sections](previews/campus.png)
+![CampusKit home with interview practice, four student tools and two simulation sections](previews/campus.png)
 
 ## Start on Windows
 
@@ -44,6 +44,7 @@ Create an account named `demo` through the web app with a password you choose. I
 
 | App | Try this | Code |
 | --- | --- | --- |
+| [Interview practice](http://127.0.0.1:8000/practice/) | Work through an example, save a difficult question, retry it and export your results. | [Quiz and API guide](practice/README.md) |
 | [Applications](http://127.0.0.1:8000/applications/) | Save a Python internship, change the stage and filter by company. | [Views](applications/views.py) |
 | [Expenses](http://127.0.0.1:8000/spending/) | Add ₹25.25 and ₹0.10. Check that the monthly total is ₹25.35, then export a CSV. | [Monthly statements](spending/views.py) |
 | [Revision cards](http://127.0.0.1:8000/recall/) | Write a question, reveal the answer and see how its next due date changes. | [Scheduling rule](recall/models.py) |
@@ -51,7 +52,7 @@ Create an account named `demo` through the web app with a password you choose. I
 
 ## Interview practice
 
-[Try the interview practice bank](practice/README.md) with 40 concepts across eight subjects. From this directory, run `python -m practice --item slicing-01` for a first exercise or `python -m practice --list` to see the tracks.
+[Try the interview practice bank](practice/README.md) with 1,000 exercises covering 40 concepts across eight subjects. [Use Django to save your progress](practice/README.md#save-progress-in-django) or [submit an answer with the REST API](practice/README.md#try-the-rest-api). From this directory, run `python -m practice --item slicing-01` for a first exercise or `python -m practice --list` to see the tracks.
 
 ## Computer science simulations
 
@@ -103,4 +104,4 @@ python -m playwright install chromium
 python manage.py test browser_checks
 ```
 
-You can set `CHROMIUM_BIN` to the path of an existing Chromium executable. These tests run a temporary local server, use a separate test database and exercise the student workflow and mobile layout.
+You can set `CHROMIUM_BIN` to the path of an existing Chromium executable. These tests run a temporary local server, use a separate test database and exercise the student workflow, mobile layout, practice retries and CSV downloads.

@@ -8,8 +8,9 @@ Hi, I'm **Arijit Pan**, a B.Tech Information Technology student and aspiring **B
 
 ## CampusKit mini-projects
 
-[Explore the 22 mini-projects](mini_projects/README.md) · [Django walkthrough](mini_projects/BUILD.md) · [Project checks](https://github.com/ArijitPan15/ArijitPan2026/actions/workflows/mini-projects.yml)
+[Explore the 23 mini-projects](mini_projects/README.md) · [Django walkthrough](mini_projects/BUILD.md) · [Project checks](https://github.com/ArijitPan15/ArijitPan2026/actions/workflows/mini-projects.yml)
 
+- **[Interview practice](mini_projects/practice/README.md)** — solve 1,000 exercises across eight subjects in Django, through the REST API or in the terminal. The web app saves bookmarks and lets you revisit mistakes.
 - **Django and REST Framework** — track job applications, export a monthly expense statement, review flashcards or reserve a study room.
 - **[Python simulations](mini_projects/simulations/README.md)** — inspect subnet ranges, packet fragments, route selection, CPU scheduling, page replacement and disk movement.
 - **[Java](mini_projects/java/README.md) and [C++17](mini_projects/cpp/README.md)** — run twelve small programs with worked inputs and independent checks.
