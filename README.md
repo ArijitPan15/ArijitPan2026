@@ -12,6 +12,7 @@ AI-assisted learning examples and regression checks for Python backend developme
 
 - [Python backend lab](backend_lab/README.md) — 42 runnable examples with doctests.
 - [SQL lab](sql_lab/README.md) — 50 verified relational queries and an offline checker.
+- [SQL casebook](casebook/README.md) — 576 questions across 24 datasets. Try your own SQL against sample and extended data, then compare it with the reference query.
 - [DSA lab](dsa_lab/README.md) — 50 original standalone algorithms with test cases.
 - [Engineering patterns lab](engineering_lab/README.md) — 48 tested architecture, data, and concurrency examples.
 
