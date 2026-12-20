@@ -17,6 +17,7 @@
           <a href="{% url 'applications:index' %}">Jobs</a>
           <a href="{% url 'spending:index' %}">Expenses</a>
           <a href="{% url 'recall:index' %}">Cards</a>
+          <a href="{% url 'rooms:index' %}">Rooms</a>
           <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Sign out</button></form>
         {% else %}
           <a href="{% url 'login' %}">Sign in</a><a class="btn" href="{% url 'join' %}">Join</a>

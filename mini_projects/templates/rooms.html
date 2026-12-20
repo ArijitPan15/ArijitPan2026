@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Study room booking{% endblock %}
+{% block content %}
+<p class="eyebrow">04 &nbsp;/&nbsp; Rooms</p>
+<h1>Study room booking</h1>
+<p>Choose a free slot in the next 14 days. You can book one room per hour. All times are in IST.</p>
+<div class="split">
+  <div class="stack">
+    <form class="panel" method="get">{{ form.as_div }}<button>Check availability</button></form>
+    <section class="panel">
+      <h2>Your bookings</h2>
+      {% for slot in mine %}
+        <div class="row"><div><strong>{{ slot.get_room_display }}</strong><br><small>{{ slot.day|date:"j M" }} · {{ slot.get_hour_display }}</small></div>
+          <form method="post" action="{% url 'rooms:cancel' slot.pk %}">{% csrf_token %}<button class="link danger">Cancel</button></form>
+        </div>
+      {% empty %}<p>No upcoming bookings.</p>{% endfor %}
+    </section>
+  </div>
+  <section class="panel">
+    <h2>{{ day|date:"l, j F" }}</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Room schedules">
+      <table>
+        <thead><tr><th scope="col">Hour</th>{% for room in rooms %}<th scope="col">{{ room }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for hour,time,slots in rows %}
+          <tr><th scope="row">{{ time }}</th>
+          {% for code,room,status in slots %}<td>
+            {% if status == "Free" %}
+            <form method="post">{% csrf_token %}
+              <input type="hidden" name="day" value="{{ day|date:'Y-m-d' }}">
+              <input type="hidden" name="hour" value="{{ hour }}">
+              <button class="link" name="room" value="{{ code }}" aria-label="Book {{ room }} at {{ hour }}:00">Book</button>
+            </form>
+            {% else %}{{ status }}{% endif %}
+          </td>{% endfor %}</tr>
+        {% endfor %}</tbody>
+      </table>
+    </div>
+    <small>Busy means you already have a booking in another room at that time.</small>
+  </section>
+</div>
+{% endblock %}
