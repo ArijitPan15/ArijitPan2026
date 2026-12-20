@@ -67,3 +67,63 @@ def delete(request, pk):
     entry.delete()
     messages.success(request, "Removed the saved run.")
     return redirect("lab:notebook")
+
+
+def number(value, signed=False):
+    if type(value) is float:
+        value = round(value, 2)
+        if not value:
+            value = 0
+    if type(value) is int:
+        digits = f"{value:,}"
+    else:
+        digits = f"{value:,.2f}"
+    return ("+" if signed and value > 0 else "") + digits
+
+
+@never_cache
+@login_required
+@require_safe
+def compare(request, pk):
+    left = owned(request.user, pk)
+    choices = (
+        Entry.objects.for_user(request.user).filter(tool=left.tool).exclude(pk=left.pk)
+    )
+    context = {"left": left, "choices": choices.only("title", "created", "id")}
+    key = request.GET.get("other")
+    if key:
+        if not key.isascii() or not key.isdecimal() or len(key) > 19:
+            raise Http404
+        right = get_object_or_404(choices, pk=int(key))
+        try:
+            first, second = left.replay(), right.replay()
+        except ValidationError as exc:
+            raise Http404 from exc
+        if not first.summary or not second.summary:
+            messages.error(
+                request,
+                "A saved input is no longer valid. Open each run and check its values.",
+            )
+            return redirect("lab:notebook")
+        metrics = [
+            (
+                name,
+                number(value),
+                number(second.metrics[name]),
+                number(second.metrics[name] - value, True),
+            )
+            for name, value in first.metrics.items()
+        ]
+        changed = []
+        a, b = first.inputs, second.inputs
+        for field in first.form:
+            if a[field.name] != b[field.name]:
+                changed.append((field.label, a[field.name], b[field.name]))
+        context.update(
+            right=right,
+            metrics=metrics,
+            changed=changed,
+            first=first.summary,
+            second=second.summary,
+        )
+    return render(request, "lab/compare.html", context)

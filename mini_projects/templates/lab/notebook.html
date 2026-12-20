@@ -14,6 +14,7 @@
     {% if item.notes %}<p>{{ item.notes|linebreaksbr }}</p>{% endif %}
     <div class="actions">
       <a href="{% url 'lab:replay' item.pk %}">Replay</a>
+      <a href="{% url 'lab:compare' item.pk %}">Compare</a>
       <details>
         <summary class="danger">Remove</summary>
         <form method="post" action="{% url 'lab:delete' item.pk %}">{% csrf_token %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Compare runs{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'lab.css' %}">{% endblock %}
+{% block content %}
+<a href="{% url 'lab:notebook' %}">← My notebook</a>
+<div class="row"><h1>Compare runs</h1><span class="chip">{{ left.tool_label }}</span></div>
+<section class="panel">
+  <h2>Start with {{ left.title }}</h2>
+  {% if choices %}
+    <form method="get" class="pair-picker">
+      <div><label for="other">Compare with another {{ left.tool_label|lower }} run</label>
+        <select id="other" required name="other">
+          {% for item in choices %}<option value="{{ item.pk }}" {% if item.pk == right.pk %}selected{% endif %}>{{ item.title }}</option>{% endfor %}
+        </select>
+      </div>
+      <button>Compare results</button>
+      {% if right %}<a href="{% url 'lab:compare' right.pk %}?other={{ left.pk }}">Swap order</a>{% endif %}
+    </form>
+  {% else %}
+    <p>Save a second run of this simulator to compare measurements.</p>
+    <a href="{% url 'lab:replay' left.pk %}">Open the first run and try different inputs →</a>
+  {% endif %}
+</section>
+{% if right %}
+  <div class="pair-results">
+    <article class="panel"><p class="eyebrow">A &nbsp;/&nbsp; Baseline</p><h2><a href="{% url 'lab:replay' left.pk %}">{{ left.title }}</a></h2><p>{{ first }}</p></article>
+    <article class="panel"><p class="eyebrow">B &nbsp;/&nbsp; Comparison</p><h2><a href="{% url 'lab:replay' right.pk %}">{{ right.title }}</a></h2><p>{{ second }}</p></article>
+  </div>
+  <div class="stack">
+    <section class="panel">
+      <h2>Measurements</h2>
+      <p>Both runs use the current simulator. Change is B minus A. A positive value means the measurement increased.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Measurement changes">
+        <table><thead><tr><th>Measure</th><th>A</th><th>B</th><th>Change</th></tr></thead>
+        <tbody>{% for name,a,b,delta in metrics %}<tr><th scope="row">{{ name }}</th><td>{{ a }}</td><td>{{ b }}</td><td><strong>{{ delta }}</strong></td></tr>{% endfor %}</tbody></table>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Changed inputs</h2>
+      {% for field,a,b in changed %}
+        <h3>{{ field }}</h3>
+        <div class="pair-results"><div><strong>A</strong><pre>{{ a|default:"(empty)" }}</pre></div><div><strong>B</strong><pre>{{ b|default:"(empty)" }}</pre></div></div>
+      {% empty %}<p>These runs have identical inputs.</p>{% endfor %}
+    </section>
+  </div>
+{% endif %}
+{% endblock %}

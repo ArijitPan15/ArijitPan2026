@@ -27,3 +27,10 @@
 .capture {margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--border)}
 .capture summary {color:var(--teal)}
 .capture p {font-size:.9rem; margin:.7rem 0}
+.pair-picker {display:flex; align-items:end; flex-wrap:wrap; gap:.8rem}
+.pair-picker div {flex:1 1 18rem; min-width:0}
+.pair-picker button {margin:0}
+.pair-picker a {padding:.6rem}
+.pair-results {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:1rem 0; gap:1rem}
+.pair-results pre {white-space:pre-wrap; overflow-wrap:anywhere; font-size:.92rem; background:var(--paper); padding:1rem; border-radius:.7rem}
+@media(max-width:560px) { .pair-results {grid-template-columns:minmax(0,1fr)} }
