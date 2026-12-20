@@ -26,6 +26,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "campus",
     "rest_framework",
+    "practice",
     "rooms",
     "recall",
     "spending",
