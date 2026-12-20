@@ -30,8 +30,8 @@ class QuestionBankTests(TestCase):
         other = get_user_model().objects.create_user("another")
         grade(other, "slicing-02", "8", 0)
         res = self.client.get(self.url, {"mode": "retry"})
-        self.assertContains(res, "slicing-01")
-        self.assertNotContains(res, "slicing-02")
+        self.assertContains(res, 'href="/practice/solve/slicing-01/"')
+        self.assertNotContains(res, 'href="/practice/solve/slicing-02/"')
 
     def test_invalid_and_empty(self):
         self.assertContains(

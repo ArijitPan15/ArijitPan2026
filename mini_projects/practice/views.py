@@ -130,7 +130,7 @@ class SearchForm(forms.Form):
         max_length=64,
         label="Concept or exercise ID",
         widget=forms.TextInput(
-            attrs={"type": "search", "placeholder": "Try subnet or slicing-01"}
+            attrs={"type": "search", "placeholder": "subnet or slicing-01"}
         ),
     )
 

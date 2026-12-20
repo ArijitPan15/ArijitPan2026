@@ -96,3 +96,51 @@ class CampusBrowser(StaticLiveServerTestCase):
         page.locator("#id_capacity").fill("4")
         page.get_by_role("button", name="Calculate").click()
         expect(page.get_by_role("status")).to_contain_text("10 faults")
+
+    def test_practice_review_on_mobile(self):
+        page = self.page
+        page.set_viewport_size({"width": 360, "height": 800})
+
+        def fits_screen():
+            self.assertTrue(
+                page.evaluate(
+                    "document.documentElement.scrollWidth <= window.innerWidth"
+                ),
+                page.url,
+            )
+
+        page.get_by_role("link", name="Create an account").click()
+        page.locator("#id_username").fill("learner")
+        for n in (1, 2):
+            page.locator(f"#id_password{n}").fill("Local-study-session-7912")
+        page.get_by_role("button", name="Create account").click()
+        page.get_by_role("link", name="Practice", exact=True).click()
+        expect(page.locator("h1")).to_have_text("Predict the output.")
+        fits_screen()
+        page.get_by_text("Try the first question").click()
+        expect(page.locator(".chip")).to_have_text("slicing-01")
+        page.get_by_text("Show hint").click()
+        expect(page.locator("details p")).to_be_visible()
+        fits_screen()
+        page.get_by_label("Your answer").fill("10")
+        page.get_by_role("button", name="Check answer").click()
+        expect(page.locator("aside")).to_contain_text("Try this again")
+        page.get_by_role("button", name="Save for later").click()
+        expect(page.locator("aside")).to_contain_text("Their sum is 12.")
+        page.get_by_text("All subjects").click()
+        page.get_by_role("link", name="Saved (1)").click()
+        page.get_by_label("Concept or exercise ID").fill("slicing-01")
+        page.get_by_role("button", name="Search").click()
+        expect(page.locator(".row .chip").last).to_have_text("Retry")
+        fits_screen()
+        page.locator("section a").first.click()
+        page.get_by_label("Your answer").fill("12")
+        page.get_by_role("button", name="Check answer").click()
+        expect(page.locator("aside")).to_contain_text("1 of 125 solved")
+        page.get_by_text("All subjects").click()
+        expect(page.locator(".metrics")).to_contain_text("50%")
+        with page.expect_download() as download:
+            page.get_by_text("Export progress (CSV)").click()
+        self.assertIn(
+            ",solved,yes,2,1,", download.value.path().read_text(encoding="utf-8")
+        )
