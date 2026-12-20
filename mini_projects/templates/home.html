@@ -4,7 +4,7 @@
   <p class="eyebrow">CampusKit &nbsp; / &nbsp; Student workspace</p>
   {% if user.is_authenticated %}
     <h1>Hi, {{ user.username }}.</h1>
-    <p>Your personal workspace is ready.</p>
+    <p>{{ summary.day|date:"l, j F" }} &nbsp;·&nbsp; Your study dashboard</p>
   {% else %}
     <h1>Make time for what’s next.</h1>
     <p>Open a personal workspace on this computer. Your records stay in a local SQLite database.</p>
@@ -16,24 +16,28 @@
     <p class="eyebrow">01 &nbsp;/&nbsp; Jobs</p>
     <h2>Application tracker</h2>
     <p>Track each company, interview stage and follow-up date.</p>
+    {% if summary %}<span class="chip">{{ summary.follow_ups }} follow-up{{ summary.follow_ups|pluralize }} due</span>{% endif %}
     <strong>Open jobs →</strong>
   </a>
   <a class="card" href="{% url 'spending:index' %}">
     <p class="eyebrow">02 &nbsp;/&nbsp; Expenses</p>
     <h2>Monthly expenses</h2>
     <p>Record purchases, compare categories and download a monthly CSV.</p>
+    {% if summary %}<span class="chip">₹{{ summary.spending|floatformat:2 }} this month</span>{% endif %}
     <strong>Open expenses →</strong>
   </a>
   <a class="card" href="{% url 'recall:index' %}">
     <p class="eyebrow">03 &nbsp;/&nbsp; Cards</p>
     <h2>Revision cards</h2>
     <p>Reveal answers and schedule the next review based on recall.</p>
+    {% if summary %}<span class="chip">{{ summary.cards }} card{{ summary.cards|pluralize }} due</span>{% endif %}
     <strong>Open cards →</strong>
   </a>
   <a class="card" href="{% url 'rooms:index' %}">
     <p class="eyebrow">04 &nbsp;/&nbsp; Rooms</p>
     <h2>Study room booking</h2>
     <p>Find a free hour, reserve a room and manage upcoming bookings.</p>
+    {% if summary %}<span class="chip">{% if summary.booking %}{{ summary.booking.get_room_display }} · {{ summary.booking.day|date:"j M" }} at {{ summary.booking.hour }}:00{% else %}No upcoming bookings{% endif %}</span>{% endif %}
     <strong>Open rooms →</strong>
   </a>
   <a class="card" href="{% url 'lab:index' %}">

@@ -3,6 +3,8 @@ from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods, require_safe
 
+from .dashboard import snapshot
+
 
 @require_http_methods(["GET", "POST"])
 def signup(request):
@@ -17,4 +19,4 @@ def signup(request):
 
 @require_safe
 def home(request):
-    return render(request, "home.html")
+    return render(request, "home.html", {"summary": snapshot(request.user)})
