@@ -36,6 +36,10 @@ Open [CampusKit](http://127.0.0.1:8000/) and choose **Create an account**. There
 | [Revision cards](http://127.0.0.1:8000/recall/) | Write a question, reveal the answer and see how its next due date changes. | [Scheduling rule](recall/models.py) |
 | [Rooms](http://127.0.0.1:8000/rooms/) | Reserve tomorrow at 13:00. A second account can see the slot is taken without seeing your name. | [Database constraints](rooms/models.py) |
 
+## Computer science simulations
+
+The [six Python simulators](simulations/README.md) cover IPv4 addressing, fragmentation, route selection, CPU scheduling, page replacement and disk movement. Use the [web lab](http://127.0.0.1:8000/lab/) without signing in or run them at the command line with no packages installed.
+
 ## Try the REST API
 
 Sign in through the web interface, then open the [browsable jobs API](http://127.0.0.1:8000/api/jobs/). The [viewset](applications/api.py) and HTML tracker use the same table. Use the HTML form inside the browsable API to create a job, or submit this JSON in the raw data tab.
