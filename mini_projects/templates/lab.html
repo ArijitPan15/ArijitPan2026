@@ -1,11 +1,18 @@
 {% extends "base.html" %}
+{% load static %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'lab.css' %}">{% endblock %}
 {% block title %}{{ form.name }}{% endblock %}
 {% block content %}
 <p class="eyebrow">Interactive lab &nbsp;/&nbsp; Offline simulations</p>
 <h1>{{ form.name }}</h1>
-<nav aria-label="Simulators">
-  {% for key,name in tools %}
-    <a href="{% url 'lab:run' key %}" {% if key == slug %}class="chip" aria-current="page"{% endif %}>{{ name }}</a>
+<nav class="lab-menu" aria-label="Simulators">
+  {% for group, tools in groups %}
+    <div>
+      <strong>{{ group }}</strong>
+      {% for key,tool in tools %}
+        <a href="{% url 'lab:run' key %}" {% if key == slug %}aria-current="page"{% endif %}>{{ tool }}</a>
+      {% endfor %}
+    </div>
   {% endfor %}
 </nav>
 <div class="split">

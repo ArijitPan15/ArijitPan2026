@@ -4,7 +4,7 @@ from django.http import Http404
 from django.shortcuts import render
 from django.views.decorators.http import require_safe
 
-from .catalog import TOOLS, evaluate
+from .catalog import GROUPS, TOOLS, evaluate
 
 
 def render_run(request, run, **extra):
@@ -16,7 +16,10 @@ def render_run(request, run, **extra):
             "form": run.form,
             "summary": run.summary,
             "tables": run.tables,
-            "tools": [(key, f.name) for key, f in TOOLS.items()],
+            "groups": [
+                (group, [(key, f.name) for key, f in tools.items()])
+                for group, tools in GROUPS
+            ],
             **extra,
         },
     )

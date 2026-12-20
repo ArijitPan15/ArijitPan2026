@@ -43,3 +43,12 @@ class CatalogTest(SimpleTestCase):
             self.assertTrue(run.form.errors)
             with self.assertRaises(ValueError):
                 _ = run.inputs
+
+
+class LabNavigationTest(SimpleTestCase):
+    def test_grouped_links_match_available_experiments(self):
+        response = self.client.get("/lab/edits/")
+        self.assertContains(response, 'aria-current="page"', count=1)
+        for key, form in TOOLS.items():
+            self.assertContains(response, form.name)
+            self.assertContains(response, f'href="/lab/{key}/"')
