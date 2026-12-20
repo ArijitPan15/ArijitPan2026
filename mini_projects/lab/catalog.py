@@ -35,6 +35,7 @@ class SubnetForm(forms.Form):
         address = self.cleaned_data["cidr"]
         prefix = self.cleaned_data["prefix"]
         info = subnets.describe(address)
+        self.metrics = {"Usable addresses": info["Usable addresses"]}
         tables = [Table("Address details", ("Property", "Value"), list(info.items()))]
         if prefix is not None:
             children = subnets.split(address, prefix)
@@ -64,6 +65,10 @@ class FragmentForm(forms.Form):
 
     def calculate(self):
         parts = fragments.fragment(**self.cleaned_data)
+        self.metrics = {
+            "Fragments": len(parts),
+            "Bytes on wire": sum(p.size for p in parts),
+        }
         table = Table(
             "Fragment trace",
             ("Start byte", "Payload", "Total bytes", "Offset", "MF"),
@@ -89,6 +94,7 @@ class RoutingForm(forms.Form):
     def calculate(self):
         matched = routes.matching(**self.cleaned_data)
         rows = [(str(r.network), r.link, r.metric) for r in matched]
+        self.metrics = {"Matching routes": len(matched)}
         message = f"Forward via {matched[0].link}" if matched else "No matching route"
         return message, [
             Table("Matches in priority order", ("Network", "Link", "Metric"), rows)
@@ -117,6 +123,10 @@ class CPUForm(forms.Form):
         trace, stats = cpu.schedule(jobs, data["policy"], data["quantum"])
         alternatives = comparison.processors(jobs, data["quantum"])
         wait = sum(r.waiting for r in stats) / len(stats)
+        self.metrics = {
+            "Mean waiting time (ticks)": wait,
+            "Mean response time (ticks)": sum(r.response for r in stats) / len(stats),
+        }
         return f"Mean waiting time · {wait:.2f} ticks", [
             Table(
                 "Compare CPU policies",
@@ -166,6 +176,7 @@ class PageForm(forms.Form):
             )
             for s in trace
         ]
+        self.metrics = {"Page faults": len(trace) - hits, "Hits": hits}
         return f"{len(trace) - hits} faults · {hits} hits", [
             Table(
                 "Compare replacement policies",
@@ -204,6 +215,7 @@ class DiskForm(forms.Form):
         trace = disk.schedule(**data)
         selected = data.pop("policy")
         alternatives = comparison.drives(**data)
+        self.metrics = {"Head travel (cylinders)": sum(m.distance for m in trace)}
         return f"Total movement · {sum(m.distance for m in trace)} cylinders", [
             Table(
                 "Compare disk policies",
@@ -248,6 +260,10 @@ class Experiment:
     form: forms.Form
     summary: str
     tables: list[Table]
+
+    @property
+    def metrics(self):
+        return self.form.metrics if self.summary else {}
 
     @property
     def inputs(self):

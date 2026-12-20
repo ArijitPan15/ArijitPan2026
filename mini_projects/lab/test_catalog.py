@@ -52,3 +52,26 @@ class LabNavigationTest(SimpleTestCase):
         for key, form in TOOLS.items():
             self.assertContains(response, form.name)
             self.assertContains(response, f'href="/lab/{key}/"')
+
+
+class MeasurementsTest(SimpleTestCase):
+    def test_every_tool_has_numeric_measures(self):
+        for key in TOOLS:
+            with self.subTest(key=key):
+                result = evaluate(key)
+                self.assertTrue(result.metrics)
+                self.assertTrue(
+                    all(type(x) in (int, float) for x in result.metrics.values())
+                )
+                self.assertEqual(result.metrics, evaluate(key, result.inputs).metrics)
+
+    def test_failed_input_has_no_measurements(self):
+        self.assertEqual(evaluate("skyline", {"heights": "-1"}).metrics, {})
+
+    def test_key_examples(self):
+        self.assertEqual(
+            evaluate("fragments").metrics, {"Fragments": 7, "Bytes on wire": 3120}
+        )
+        self.assertEqual(evaluate("tlb").metrics, {"TLB hits": 2, "Page faults": 1})
+        self.assertEqual(evaluate("edits").metrics, {"Edits": 3})
+        self.assertEqual(evaluate("skyline").metrics["Area"], 10)

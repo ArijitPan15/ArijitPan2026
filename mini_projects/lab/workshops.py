@@ -27,6 +27,10 @@ class AddressPlanForm(forms.Form):
     def calculate(self):
         blocks, free = vlsm.plan(**self.cleaned_data)
         left = sum(n.num_addresses for n in free)
+        self.metrics = {
+            "Unassigned addresses": left,
+            "Spare hosts": sum(row.spare for row in blocks),
+        }
         return f"{len(blocks)} LANs · {left:,} unassigned addresses", [
             Table(
                 "Address plan",
@@ -66,6 +70,11 @@ class TrafficForm(forms.Form):
     def calculate(self):
         rows = bucket.trace(**self.cleaned_data)
         passed = [r.size for r in rows if r.result == "Pass"]
+        self.metrics = {
+            "Admitted packets": len(passed),
+            "Admitted bytes": sum(passed),
+            "Dropped packets": len(rows) - len(passed),
+        }
         return (
             f"{len(passed)} of {len(rows)} passed · {sum(passed):,} bytes admitted",
             [
@@ -104,6 +113,7 @@ class TranslationForm(forms.Form):
         rows = tlb.translate(**self.cleaned_data)
         hits = sum(r.source == "TLB hit" for r in rows)
         faults = sum(r.source == "Page fault" for r in rows)
+        self.metrics = {"TLB hits": hits, "Page faults": faults}
         return f"{hits} TLB hits · {faults} page faults · {len(rows)} addresses", [
             Table(
                 "Translation trace",
@@ -133,6 +143,7 @@ class WaitForm(forms.Form):
     def calculate(self):
         report = waits.analyse(**self.cleaned_data)
         stuck = sum(map(len, report.cycles))
+        self.metrics = {"Cycles": len(report.cycles), "Deadlocked processes": stuck}
         return f"{len(report.cycles)} cycles · {stuck} deadlocked processes", [
             Table(
                 "Wait cycles",
@@ -162,6 +173,7 @@ class EditForm(forms.Form):
     def calculate(self):
         solution = edits.solve(**self.cleaned_data)
         self.solution = solution
+        self.metrics = {"Edits": solution.cost}
         return f"Minimum edits · {solution.cost}", [
             Table(
                 "One shortest edit script",
@@ -189,6 +201,11 @@ class SkylineForm(forms.Form):
         except ValueError:
             raise ValueError("Use whole numbers for every height.") from None
         self.best, steps = skyline.analyse(self.bars)
+        self.metrics = {
+            "Area": self.best.area,
+            "Width": self.best.stop - self.best.start,
+            "Height": self.best.height,
+        }
         return f"Largest area · {self.best.area:,} square units", [
             Table(
                 "Stack removals",
