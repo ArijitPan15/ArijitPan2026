@@ -6,14 +6,15 @@ from django import forms
 
 from simulations import comparison, cpu, disk, fragments, pages, routes, subnets
 
-
-@dataclass(frozen=True)
-class Table:
-    title: str
-    columns: tuple
-    rows: list
-    selected: str = ""
-    caption: str = ""
+from .tables import Table
+from .workshops import (
+    AddressPlanForm,
+    EditForm,
+    SkylineForm,
+    TrafficForm,
+    TranslationForm,
+    WaitForm,
+)
 
 
 class SubnetForm(forms.Form):
@@ -215,14 +216,30 @@ class DiskForm(forms.Form):
         ]
 
 
-TOOLS = {
-    "subnets": SubnetForm,
-    "fragments": FragmentForm,
-    "routes": RoutingForm,
-    "cpu": CPUForm,
-    "pages": PageForm,
-    "disk": DiskForm,
-}
+GROUPS = (
+    (
+        "Networking",
+        {
+            "subnets": SubnetForm,
+            "fragments": FragmentForm,
+            "routes": RoutingForm,
+            "vlsm": AddressPlanForm,
+            "bucket": TrafficForm,
+        },
+    ),
+    (
+        "Operating systems",
+        {
+            "cpu": CPUForm,
+            "pages": PageForm,
+            "disk": DiskForm,
+            "tlb": TranslationForm,
+            "waits": WaitForm,
+        },
+    ),
+    ("Algorithms", {"edits": EditForm, "skyline": SkylineForm}),
+)
+TOOLS = {key: form for _, tools in GROUPS for key, form in tools.items()}
 
 
 @dataclass(frozen=True)
