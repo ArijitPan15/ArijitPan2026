@@ -1,6 +1,13 @@
 # CampusKit
 
-A collection of small projects for students learning backend development. The Django apps share one login, one SQLite database and one local development server. All examples are AI-assisted learning projects.
+A collection of 22 small projects for students learning backend development and computer science. The Django apps share one login, one SQLite database and one local development server. All examples are AI-assisted learning projects.
+
+| Collection | Projects | Start here |
+| --- | --- | --- |
+| Django and REST Framework | 4 student apps with a shared login and one jobs API | [Set up the web apps](#start-on-windows) · [Build a Django feature](BUILD.md) |
+| Python | 3 networking and 3 operating systems simulators | [Run worked examples](simulations/README.md) |
+| Java | 6 programs covering graphs, heaps, indexing, queues, bills and memory | [Run Java source files](java/README.md) |
+| C++ | 6 programs covering streaming, routes, intervals, matching, trees and resource safety | [Build C++17 examples](cpp/README.md) |
 
 ![CampusKit home with four student tools and two simulation sections](previews/campus.png)
 
@@ -64,6 +71,19 @@ Replace `<id>` with the returned integer. Stages are `saved`, `applied`, `interv
 ## Boundaries
 
 Run on localhost with fictional data. Each account has its own records, except for shared room availability. Anyone with filesystem access to the local database can inspect it. Debug mode and the generated local key are for development. Keep the SQLite database, key and virtual environment out of Git. The project uses Indian Standard Time.
+
+## Run checks
+
+Run these inside `mini_projects`. The full suite needs the Python packages above, JDK 17+ and a C++17 compiler named `g++`. You can set `CXX` to another compatible executable. Java and C++ builds use a temporary directory.
+
+| Command | What it runs |
+| --- | --- |
+| `python check.py` | The full default suite, including migration checks and all three languages |
+| `python check.py web` | Django, REST API and simulation tests |
+| `python check.py simulations` | Python simulations only, using the standard library |
+| `python check.py java` | Compile Java and run assertion suites, demos and invalid inputs |
+| `python check.py cpp` | Compile C++17 and run assertion suites, demos and invalid inputs |
+| `python check.py browser` | Optional end-to-end tests with the extra setup below |
 
 ## Optional browser checks
 
